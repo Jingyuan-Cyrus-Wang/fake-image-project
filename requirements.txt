@@ -1,0 +1,29 @@
+# Local environment (Python 3.11, macOS arm64, CPU/MPS) used for smoke tests, report and slides.
+# Pinned with pip freeze on 2026-11-29. Deployment extras (fastapi, gradio, onnx, ...) are added in Phase 5.
+# Colab training uses its preinstalled torch/torchvision/transformers + requirements-colab.txt;
+# exact Colab versions are saved to results/env/ by every notebook.
+torch==2.15.0
+torchvision==0.29.2
+timm==1.0.31
+transformers==5.24.1
+segmentation_models_pytorch==0.6.0
+albumentations==2.0.8
+opencv-python-headless==5.1.0.95
+scikit-learn==1.9.1
+scipy==1.17.1
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pillow==13.0.0
+PyYAML==6.0.4
+ImageHash==4.3.2
+pyarrow==26.0.1
+huggingface_hub==2.5.0
+kaggle==2.2.5
+remotezip==0.12.6
+tqdm==4.70.1
+six==1.17.0
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0

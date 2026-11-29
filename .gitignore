@@ -1,0 +1,32 @@
+# Data, weights, environments (never commit)
+/data/
+/checkpoints/
+.venv/
+/logs/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.npy
+*.npz
+# Colab bundle (rebuilt by scripts/make_colab_bundle.sh)
+colab_bundle.zip
+/dist/
+# Credentials
+.kaggle/
+kaggle.json
+access_token
+.env
+*.token
+# Python / OS / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+.idea/
+mlruns/
+.claude/settings.local.json
+/results_smoke/
+/VERSION
+/features/

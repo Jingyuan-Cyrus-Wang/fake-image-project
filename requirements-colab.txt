@@ -1,0 +1,8 @@
+# Installed on top of Colab's preinstalled stack (torch, torchvision, transformers, timm, numpy, pandas,
+# scikit-learn, matplotlib, seaborn, opencv, pillow, pyyaml, pyarrow, huggingface_hub are already there).
+# Versions match the local requirements.txt where possible.
+segmentation-models-pytorch==0.6.0
+albumentations==2.0.8
+kaggle==2.2.5
+remotezip==0.12.6
+imagehash==4.3.2

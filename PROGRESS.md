@@ -1,0 +1,132 @@
+# PROGRESS – Seeing Is Not Believing
+
+_Last updated: 2026-11-29 (Phase 1: code done, waiting for Colab run of notebook 00)_
+
+## Status
+| Phase | State |
+|---|---|
+| 0. Hardware check + plan | ✅ done |
+| 1. Setup + data download | 🔄 code done + smoke-tested locally; **user runs `notebooks/00_colab_setup_download.ipynb` in Colab** |
+| 2. EDA | not started |
+| 3. Task 1 classification | not started |
+| 4. Task 2 segmentation | not started |
+| 5. Model operations | not started |
+| 6. Report | not started |
+| 7. Slides | not started |
+| 8. Final check | not started |
+
+**Running:** nothing locally. Waiting for the user to run notebook 00 in Colab.
+**Next:** when `results/data_summary/` + `results/env/benchmark.json` come back: write `configs/` for Task 1/2
+from the measured throughput, then Phase 2 (EDA notebook).
+
+## Phase 1 log (2026-11-29)
+**Done**
+- Repo structure, git, `.gitignore` (data/, checkpoints/, .venv/, features/, credentials, results_smoke/).
+- Local `.venv` (1.6 GB, CPU/MPS) for smoke tests; pinned `requirements.txt`; `requirements-colab.txt`.
+- `src/data/kaggle_remote.py`: reads Kaggle zip listings / single files over HTTP range requests (no full download).
+- `src/data/download.py` + `scripts/download_data.sh {full|smoke}`: same `data/raw/` layout in both modes.
+- `src/data/summarize_data.py` (counts / sizes / extensions → `results/data_summary/`),
+  `src/data/check_download.py` (compares full download with expected counts).
+- `src/benchmark_gpu.py`: train / inference throughput of all 6 planned models → `results/env/benchmark.json`.
+- `scripts/make_colab_bundle.sh`, `scripts/colab_bootstrap.sh`, `notebooks/00_colab_setup_download.ipynb`.
+- Smoke test: notebook 00 executed end-to-end locally (download 54–400 files per dataset, summary, benchmark on MPS).
+  Smoke outputs go to `results_smoke/` (git-ignored) so they can never be mistaken for real results.
+
+**Verified dataset facts (remote listings, 2026-11-29)**
+| Dataset | What is actually there |
+|---|---|
+| CIFAKE | `{train,test}/{REAL,FAKE}/*.jpg`, 50k/50k + 10k/10k, 32×32 |
+| Unbiased Tiny GenImage | 7 generator folders × 2,500 JPEG (ADM, BigGAN, Midjourney, VQDM, glide, stable_diffusion_v_1_5, wukong) + `Nature/` 5,828 real JPEG + `nature_metadata.csv` (all quality 96). No train/val split → we make one. Image sizes differ by generator (BigGAN 128², ADM/VQDM/GLIDE 256², SD/Wukong 512², Midjourney 1024², real ≈500×500) → **size is a possible shortcut; preprocessing must handle it (Phase 3).** |
+| Tiny GenImage original | 7 generators (same list, `sdv5` = SD v1.5), each `train/{ai,nature}` 2,000 + `val/{ai,nature}` 500; **ai = PNG, nature = JPEG** (the format bias). |
+| **No SD v1.4** in either Tiny GenImage version | Substitution: train cross-generator models on **SD v1.5** (recorded in `configs/data.yaml`). |
+| CASIA tampered (HF) | 5,123 rows (HF train 4,354 + validation 769), original JPEG/TIFF bytes + original filenames (`Tp_D_..._<src1>_<src2>_<id>`) + `_gt.png` masks. Filenames allow the source-image group split. |
+| CASIA Kaggle | `New folder/IMAGE/{Au 7,491, Tp 5,123}` + `MASK/{Au,Tp}`, everything converted to PNG. We use `Au` as authentic negatives. |
+| CocoGlide (HF) | 1,024 rows: 512 fake (with masks) + 512 real (no mask). |
+
+
+---
+
+## Workflow decision (2026-11-29): train on Google Colab Pro, write code locally
+The local Mac (M2, 8 GB unified memory, ~9 GB free disk) cannot hold the datasets or train the models in reasonable
+time. The user has **Colab Pro** and enough Google Drive space, and will **upload code manually**.
+
+| Where | What |
+|---|---|
+| **Local Mac** (`.venv/`, CPU-only, minimal) | Write all code; **smoke-test every script on ~200 images / 1 epoch** with tiny data subsets and `pretrained: false` configs; write report, slides, docs; later run the ONNX/FastAPI demo on CPU. |
+| **Colab Pro** (GPU) | Full downloads into `/content/data` (ephemeral, re-downloaded each session from Kaggle/HF), full training and evaluation. |
+| **Google Drive** `MyDrive/fake-image-project/` | `colab_bundle.zip` (code uploaded by the user), plus persistent outputs: `checkpoints/`, cached CLIP features, `results/`, `logs/`. |
+
+**Round trip per phase**
+1. Locally: `bash scripts/make_colab_bundle.sh` → `dist/colab_bundle.zip` (code + configs + notebooks only, stamped
+   with git commit hash).
+2. User uploads it to `MyDrive/fake-image-project/` (choose *Replace* if Drive asks), opens the phase notebook in
+   Colab, runs all cells.
+3. User downloads `MyDrive/fake-image-project/results/` and drops it into the local `results/`.
+   **The report only uses numbers from these files.** If code errors, the user pastes the traceback.
+
+**Kaggle credentials in Colab:** the user adds a Colab Secret named `KAGGLE_API_TOKEN` (content of
+`~/.kaggle/access_token`). The notebook writes it to `~/.kaggle/access_token` with mode 600 and never prints it.
+
+**Package versions:** local `requirements.txt` is fully pinned. Colab uses its preinstalled torch / torchvision /
+transformers (reinstalling them is slow and can break CUDA); missing packages come from `requirements-colab.txt`
+(pinned). Each Colab notebook saves `pip freeze` + GPU name to `results/env/` so the exact versions are recorded.
+
+## Hardware
+| Item | Value |
+|---|---|
+| Local | Apple M2, 8 GB unified memory, 9.3 GB free disk, Python 3.11.4, no Docker/pandoc |
+| Training | Colab Pro GPU (T4 16 GB / L4 24 GB / A100 40 GB depending on availability). Default configs target **L4/T4**; throughput benchmark in notebook 00 records what we actually got. |
+
+## Plan (scaled to Colab Pro)
+
+### Data
+- **CIFAKE:** full dataset (100k train / 20k test). Train on a balanced subset if epochs are slow (decided after benchmark).
+- **Unbiased Tiny GenImage (2.5 GB):** full download. Use all generators present (verify list), balanced real/fake,
+  split 70/15/15 with seed 42.
+- **Tiny GenImage original (8.35 GB):** full download on Colab disk, used only for the bias experiment (SD v1.4 subset).
+- **CASIA v2.0 tampered (HF, 5,123 + masks)** + **authentic** set from Kaggle (contents to verify). Group split
+  70/15/15 by source image after perceptual-hash dedup.
+- **CocoGlide (512):** full.
+- Files are never re-encoded on disk (JPEG artifacts are what the bias experiment measures).
+
+### Models
+| Task | Model | Setting |
+|---|---|---|
+| T1 | A: ResNet-50, ImageNet-pretrained, full fine-tune | 224 px (CIFAKE upsampled 32→224, or 128 if slow), AMP |
+| T1 | B: frozen CLIP ViT-B/16 + linear head (UnivFD) | Features cached to Drive; **ViT-L/14 also if benchmark shows it's affordable** |
+| T1 | C: custom dual-branch RGB + log-FFT CNN (from scratch) | 128–224 px |
+| T2 | A: U-Net ResNet-34 (smp) | 512 px (CASIA images are ~384×256 to 800×600), AMP |
+| T2 | B: SegFormer-B2 (`nvidia/mit-b2`) | 512 px |
+| T2 | Custom: SRM input layer, Dice+Focal loss, own metrics with sklearn unit tests | Ablations on U-Net |
+
+### Experiments
+As in `docs/PROJECT_SPEC.md` §3 (Phase 3: in-distribution, cross-generator matrix, robustness, bias, Grad-CAM,
+optional source attribution; Phase 4: CASIA test, CocoGlide cross-dataset, loss + SRM ablations, qualitative grid,
+mask-area buckets). Full cross-generator matrix for all three models.
+
+### Notebooks (each runs top-to-bottom in Colab, calling `src/` scripts)
+| Notebook | Purpose |
+|---|---|
+| `00_colab_setup_download.ipynb` | Mount Drive, unpack bundle, install, Kaggle auth, download all data, layout summary, GPU throughput benchmark |
+| `01_eda.ipynb` | EDA figures → `results/eda/` |
+| `02_task1_results.ipynb` | Train/eval Task 1 → `results/task1/` |
+| `03_task2_results.ipynb` | Train/eval Task 2 → `results/task2/` |
+| `04_deploy_export.ipynb` | ONNX export + parity check, Gradio demo with share link |
+
+Long runs save a checkpoint to Drive every epoch so a Colab disconnect can resume.
+
+### Deployment / report
+- ONNX export in Colab; FastAPI + onnxruntime runs locally on CPU (small install). Latency on Colab GPU + local CPU.
+- Dockerfile written but cannot be built locally (no Docker) → stated in report.
+- Report `.docx` via `pypandoc_binary`; PDF route TBD. Slides via `python-pptx`.
+
+## Known issues / risks
+1. I (Claude) cannot run Colab or see its output; errors need a pasted traceback. Mitigated by local smoke tests.
+2. Colab sessions can disconnect → per-epoch checkpoints on Drive, resumable training.
+3. GenImage image size differs strongly by generator and vs. real images → shortcut risk (handle in Phase 3, show in EDA).
+4. CASIA authentic images are PNG (converted by the Kaggle uploader) while tampered images are original JPEG/TIFF.
+   Pixels are what the models see, so this should not matter, but EDA should confirm JPEG traces look similar.
+5. Unbiased GenImage has one shared pool of 5,828 real images for 7 generators → real images must be split once
+   (by file) and shared across generators, never reused across train/test.
+6. Colab's preinstalled package versions may change; recorded per run in `results/env/`.
+7. No Docker / pandoc / LaTeX locally.

@@ -1,0 +1,29 @@
+# Dataset sources and split settings (verified 2026-11-29; see PROGRESS.md for notes).
+seed: 42
+data_root: data/raw
+split: {train: 0.70, val: 0.15, test: 0.15}
+
+task1:
+  cifake:
+    kaggle: birdy654/cifake-real-and-ai-generated-synthetic-images
+    layout: "{train,test}/{REAL,FAKE}/*.jpg  (32x32, 50k/50k train, 10k/10k test)"
+  unbiased_tiny_genimage:
+    kaggle: cartografia/unbiased-tiny-genimage
+    layout: "<Generator>/*.jpg (2,500 each, JPEG q96) + Nature/*.jpeg (5,828 real, JPEG q96) + nature_metadata.csv"
+    generators: [ADM, BigGAN, Midjourney, VQDM, glide, stable_diffusion_v_1_5, wukong]
+    real_folder: Nature
+  tiny_genimage_original:   # bias experiment only
+    kaggle: yangsangtai/tiny-genimage
+    layout: "imagenet_<gen>/{train,val}/{ai (PNG), nature (JPEG)}  (2,000 train + 500 val per class)"
+  # The spec suggests training on SD v1.4 for the cross-generator matrix, but neither Tiny GenImage
+  # version contains SD v1.4. We use SD v1.5 (closest available) as the training generator.
+  cross_generator_train: stable_diffusion_v_1_5
+
+task2:
+  casia_tampered:
+    hf: KhangTruong/Casia-v2.0-Fake      # 5,123 Tp images (original JPEG/TIFF bytes + filenames), MVSS-protocol masks
+  casia_authentic:
+    kaggle: sagnikkayalcse52/casia-spicing-detection-localization
+    use: "New folder/IMAGE/Au/*.png"     # 7,491 authentic images (converted to PNG by the uploader)
+  cocoglide:
+    hf: nebula/CocoGlide                 # 512 fake (with masks) + 512 real (no mask = all zeros)
