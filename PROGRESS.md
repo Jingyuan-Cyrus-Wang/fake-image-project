@@ -64,7 +64,7 @@ time. The user has **Colab Pro** and enough Google Drive space, and will **uploa
 3. User downloads `MyDrive/fake-image-project/results/` and drops it into the local `results/`.
    **The report only uses numbers from these files.** If code errors, the user pastes the traceback.
 
-**Kaggle credentials in Colab:** the user adds a Colab Secret named `KAGGLE_API_TOKEN` (content of
+**Kaggle credentials in Colab:** the user has a Colab Secret named `Kaggle_API` (content of
 `~/.kaggle/access_token`). The notebook writes it to `~/.kaggle/access_token` with mode 600 and never prints it.
 
 **Package versions:** local `requirements.txt` is fully pinned. Colab uses its preinstalled torch / torchvision /

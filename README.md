@@ -15,7 +15,7 @@ Kaggle credentials must be in `~/.kaggle/access_token`.
 
 ### Colab (full runs)
 1. `bash scripts/make_colab_bundle.sh` and upload `dist/colab_bundle.zip` to `MyDrive/fake-image-project/`.
-2. Add a Colab Secret `KAGGLE_API_TOKEN` (content of `~/.kaggle/access_token`).
+2. Add a Colab Secret `Kaggle_API` (content of `~/.kaggle/access_token`).
 3. Open the notebooks in `notebooks/` in order (`00_…`, `01_…`, …) with a GPU runtime and run all cells.
 4. Copy `MyDrive/fake-image-project/results/` back into the local `results/`.
 
