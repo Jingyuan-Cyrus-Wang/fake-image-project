@@ -1,0 +1,8 @@
+# Minimal runtime for the CPU inference container (deploy/Dockerfile): no PyTorch, only onnxruntime.
+# Same versions as requirements.txt (local environment, 2026-11-30).
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+onnxruntime==1.32.0
+numpy==2.4.6
+pillow==13.0.0

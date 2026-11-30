@@ -1,0 +1,6 @@
+# Build context for deploy/Dockerfile: only the serving code and its requirements.
+*
+!requirements-deploy.txt
+!deploy/__init__.py
+!deploy/inference.py
+!deploy/app.py

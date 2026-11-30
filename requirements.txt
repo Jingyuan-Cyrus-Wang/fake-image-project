@@ -33,3 +33,9 @@ onnx==1.23.2
 onnx-ir==1.1.0
 onnxruntime==1.32.0
 onnxscript==0.7.2
+# Phase 5 serving / demo (added 2026-11-30)
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34
+gradio==6.32.0
+httpx==0.29.0

@@ -28,6 +28,7 @@
 - Zhou, Han, Morariu, Davis. *Learning Rich Features for Image Manipulation Detection* (RGB-N), CVPR 2018 – SRM noise stream for manipulation detection.
 - Lin, Goyal, Girshick, He, Dollar. *Focal Loss for Dense Object Detection*, ICCV 2017 – focal term of `src/losses.py`.
 - Milletari, Navab, Ahmadi. *V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation*, 3DV 2016 – soft Dice term of `src/losses.py`.
+- Pellegrini et al. *AI-GenBench: A New Ongoing Benchmark for AI-Generated Image Detection*, IJCNN 2025 workshop (Verimedia), https://arxiv.org/abs/2504.20865 – temporal evaluation protocol in `docs/MLOPS.md`.
 - Mann & Whitney. *On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other*, Ann. Math. Stat. 1947 – rank formulation of our pixel-AUC (`src/metrics.py`).
 
 ## Standards
@@ -46,4 +47,7 @@
 | remotezip | https://github.com/gtsystem/python-remotezip | partial zip reads (`src/data/kaggle_remote.py`) |
 | Pretrained weights: `nvidia/mit-b2` (SegFormer encoder), `smp-hub/resnet34.imagenet` (U-Net encoder) | https://huggingface.co | Task 2 Models A and B |
 | ONNX, onnxruntime, onnxscript | https://onnx.ai, https://onnxruntime.ai | Phase 5 export and parity check (`deploy/export_onnx.py`) |
+| FastAPI, Uvicorn, python-multipart | https://fastapi.tiangolo.com, https://www.uvicorn.org | `deploy/app.py` |
+| Gradio | https://www.gradio.app | `deploy/demo_gradio.py` |
+| MLflow (planned registry, not run) | https://mlflow.org | `docs/MLOPS.md` |
 | kaggle CLI / kagglesdk | https://github.com/Kaggle/kaggle-api | downloads |

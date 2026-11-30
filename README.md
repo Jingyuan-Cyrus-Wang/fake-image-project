@@ -20,3 +20,16 @@ Kaggle credentials must be in `~/.kaggle/access_token`.
 4. Copy `MyDrive/fake-image-project/results/` back into the local `results/`.
 
 _Reproduction steps for every experiment will be added as the phases are completed._
+
+## Deployment prototype (Phase 5)
+The exported models (`checkpoints/onnx/task1.onnx` + `task2.onnx` and their `.json` files, produced by notebook 03 on
+Colab) are not in git; copy them from `MyDrive/fake-image-project/checkpoints/onnx/` first. Design, monitoring and
+update process: `docs/MLOPS.md`.
+```bash
+MODEL_DIR=checkpoints/onnx .venv/bin/uvicorn deploy.app:app --port 8000          # API
+curl -F "file=@photo.jpg" "http://localhost:8000/analyze?segment=always"
+MODEL_DIR=checkpoints/onnx .venv/bin/python -m deploy.demo_gradio                 # demo UI, http://127.0.0.1:7860
+docker build -f deploy/Dockerfile -t fake-image-api .                             # CPU container
+docker run --rm -p 8000:8000 -v "$PWD/checkpoints/onnx:/models:ro" fake-image-api
+```
+Tests of the serving code (no trained models needed): `.venv/bin/python -m pytest tests/test_deploy.py`.

@@ -1,6 +1,6 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 4 done; Phase 5 Colab part done, local part next)_
+_Last updated: 2026-11-30 (Phase 5 code done; real-model demo check pending)_
 
 ## Status
 | Phase | State |
@@ -10,16 +10,32 @@ _Last updated: 2026-11-30 (Phase 4 done; Phase 5 Colab part done, local part nex
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
 | 3. Task 1 classification | ✅ done (Colab run 2026-11-30, L4, bundle 9c530ed); results in `results/task1/`, interpretations in notebook 02 |
 | 4. Task 2 segmentation | ✅ done (Colab run 2026-11-30, **T4**, bundles 8670ff5 + d72259b); `results/task2/`, interpretations in notebook 03 |
-| 5. Model operations | 🔄 ONNX export / parity / latency done (`results/deploy/export_summary.json`); FastAPI, Gradio, Docker, MLOPS.md still to do (local) |
+| 5. Model operations | 🔄 export done; `deploy/app.py`, `demo_gradio.py`, `Dockerfile`, `docs/MLOPS.md` written + tested on smoke models; **pending: run with the real ONNX files from Drive** |
 | 6. Report | not started |
 | 7. Slides | not started |
 | 8. Final check | not started |
 
 **Running:** nothing.
-**Next:** Phase 5 local part: `deploy/app.py` (FastAPI `/analyze`), `deploy/demo_gradio.py`, `deploy/Dockerfile`,
-`docs/MLOPS.md`. Needs the ONNX files from Drive (`checkpoints/onnx/task1.onnx` 1.2 GB + `task2.onnx` 110 MB + their
-`.json`) for a real local demo. Then move the Colab workflow from the zip bundle to GitHub (user is creating the repo),
-optional notebook 04 (Task 1 models on real photos from other sources, export all candidates), report, slides.
+**Next:** user copies the real ONNX files from Drive (`checkpoints/onnx/task1.onnx` 1.2 GB, `task2.onnx` 110 MB + both
+`.json`) → run API + Gradio demo with them (results, latency on this Mac). Then: GitHub repo + Colab-from-GitHub
+workflow, optional notebook 04 (Task 1 models on real photos from other sources), report (Phase 6), slides (Phase 7).
+
+## Phase 5 (local part) log (2026-11-30)
+- `deploy/inference.py`: ONNX-only inference (onnxruntime + numpy + Pillow, no PyTorch). Preprocessing read from each
+  model's `.json`, re-implemented in numpy and unit-tested against the PyTorch evaluation pipeline. EXIF rotation
+  applied. Segmenter map resized back to the original size; red heatmap overlay.
+- `deploy/app.py`: FastAPI `GET /health`, `POST /analyze` (multipart `file`; `threshold` default 0.5;
+  `segment=auto|always|never`, auto = segment only when predicted AI-generated); 400 for non-images, 413 > 20 MB.
+- `deploy/demo_gradio.py`: same `Detector` in-process; threshold slider, "always localize" box.
+- `deploy/Dockerfile` (python:3.11-slim, `requirements-deploy.txt`, non-root, health check, models mounted at
+  /models) + `.dockerignore`. **Not built: Docker is not installed locally** (known issue 7).
+- `tests/test_deploy.py` (8 tests, tiny models exported on the fly): preprocessing = PyTorch, ONNX = PyTorch,
+  API contract. 25 tests pass in total. Checked by hand: uvicorn + curl and Gradio + gradio_client on the smoke ONNX
+  models (random weights, so the numbers are meaningless; only the plumbing is tested).
+- `docs/MLOPS.md`: deployed models + measured cost, Mermaid architecture, maintenance plan grounded in our results
+  (threshold drift across generators, real-photo false alarms, inpainting gap), AI-GenBench-style temporal
+  evaluation, monitoring table, retraining triggers, validation gates (incl. the ONNX parity gate that rejected C),
+  MLflow registry, shadow deployment, rollback.
 
 ## Phase 4 + 5 (Colab part) results (2026-11-30)
 - Runtime was a **Tesla T4** (15 GB), not an L4: the first attempt crashed with CUDA OOM at SegFormer step 0 (A_unet had
