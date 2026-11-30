@@ -75,7 +75,7 @@ def main():
         print(f"[skip] {args.run} already finished ({ckpt_dir}/DONE exists)")
         return
 
-    splits = pd.read_csv(args.splits)
+    splits = pd.read_csv(args.splits, low_memory=False)
     tr = train_set(splits, run["train_set"], "train", cfg["seed"])
     va = train_set(splits, run["train_set"], "val", cfg["seed"])
     if args.smoke:

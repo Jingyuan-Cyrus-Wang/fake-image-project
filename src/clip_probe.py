@@ -17,6 +17,7 @@ Steps (each cached, so the script can be re-run after a disconnect):
 import argparse
 import json
 import os
+import time
 
 import numpy as np
 import pandas as pd
@@ -45,13 +46,19 @@ def load_backbone(model_id, device):
 
 
 @torch.no_grad()
-def extract(model, df, root, size, batch, workers, device, variant="none"):
+def extract(model, df, root, size, batch, workers, device, variant="none", label=""):
     loader = make_loader(df, root, False, size, batch, workers, norm="clip", variant=variant)
-    feats = []
-    for x, _, _ in loader:
+    feats, done, t0, every = [], 0, time.time(), max(1, len(loader) // 10)
+    print(f"  extracting {label} {variant}: {len(df)} images ...", flush=True)
+    for i, (x, _, _) in enumerate(loader, 1):
         with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             e = model(pixel_values=x.to(device, non_blocking=True)).image_embeds
         feats.append(e.float().cpu())
+        done += len(x)
+        if i % every == 0 or i == len(loader):  # ~10 progress lines per feature set
+            rate = done / (time.time() - t0)
+            print(f"    {done}/{len(df)} images, {rate:.0f} img/s, ~{(len(df) - done) / rate / 60:.1f} min left",
+                  flush=True)
     return torch.cat(feats).numpy().astype(np.float16)
 
 
@@ -60,8 +67,9 @@ def cached_features(name, model, df, root, size, batch, workers, device, feat_di
     f = os.path.join(feat_dir, f"{name}__{variant}.npy")
     p = os.path.join(feat_dir, f"{name}__{variant}.paths.csv")
     if os.path.exists(f) and os.path.exists(p) and pd.read_csv(p).path.tolist() == df.path.tolist():
+        print(f"  cached {name} {variant}", flush=True)
         return np.load(f).astype(np.float32)
-    x = extract(model, df, root, size, batch, workers, device, variant)
+    x = extract(model, df, root, size, batch, workers, device, variant, label=name)
     np.save(f, x)
     df[["path"]].to_csv(p, index=False)
     print(f"  extracted {name} {variant}: {x.shape}", flush=True)
@@ -72,6 +80,7 @@ def fit_head(xtr, ytr, xva, yva, c_grid, multiclass=False):
     """Logistic regression with C picked on the validation split (ROC-AUC; macro one-vs-rest if multiclass)."""
     best = None
     for c in c_grid:
+        t0 = time.time()
         clf = make_pipeline(StandardScaler(), LogisticRegression(C=c, max_iter=3000, class_weight="balanced"))
         clf.fit(xtr, ytr)
         pv = clf.predict_proba(xva)
@@ -79,6 +88,7 @@ def fit_head(xtr, ytr, xva, yva, c_grid, multiclass=False):
             auc = roc_auc_score(yva, pv, multi_class="ovr") if multiclass else roc_auc_score(yva, pv[:, 1])
         except ValueError:  # smoke test: one class only in val
             auc = float("nan")
+        print(f"    C={c}: val AUC {auc:.4f} ({time.time() - t0:.0f}s, {len(ytr)} train)", flush=True)
         if best is None or auc > best[0] or np.isnan(best[0]):
             best = (auc, c, clf)
     return best
@@ -105,7 +115,7 @@ def main():
     device = get_device()
     workers = 0 if args.smoke else num_workers(cfg["num_workers"])
     size, ccfg = (cfg["crop"], cfg["clip"])
-    splits = pd.read_csv(args.splits)
+    splits = pd.read_csv(args.splits, low_memory=False)
     if args.smoke:
         splits = pd.concat([smoke_cap(d, cfg["smoke"]["max_train"]) for _, d in splits.groupby(["dataset", "split"])])
     robust = variants_from_config(cfg["perturbations"]["robustness"])

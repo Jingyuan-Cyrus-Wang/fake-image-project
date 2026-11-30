@@ -54,7 +54,7 @@ def main():
     model = build_classifier(mcfg, branches=run.get("branches")).to(device)
     st = torch.load(os.path.join(args.ckpt_dir, args.run, "best.pt"), map_location=device, weights_only=False)
     model.load_state_dict(st["model"])
-    splits = pd.read_csv(args.splits)
+    splits = pd.read_csv(args.splits, low_memory=False)
     out_dir = os.path.join(args.results, "preds", args.run)
     os.makedirs(out_dir, exist_ok=True)
 
