@@ -130,3 +130,6 @@ Long runs save a checkpoint to Drive every epoch so a Colab disconnect can resum
    (by file) and shared across generators, never reused across train/test.
 6. Colab's preinstalled package versions may change; recorded per run in `results/env/`.
 7. No Docker / pandoc / LaTeX locally.
+8. File extensions are mixed case (GenImage real images end in `.JPEG`). Colab/Linux globbing is case-sensitive,
+   macOS is not → **all loaders must match extensions case-insensitively** (bug found and fixed in
+   `check_download.py` after the first Colab run; the download itself was complete).

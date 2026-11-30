@@ -32,6 +32,21 @@ EXPECTED = [
 ]
 
 
+def count_files(folder: Path, pattern: str) -> int:
+    """Count files in `folder` matching `pattern` ('*' or '*.ext'), ignoring the extension's case.
+
+    Needed because e.g. GenImage real images end in '.JPEG' and Linux (Colab) globbing is
+    case-sensitive, while macOS is not.
+    """
+    if not folder.exists():
+        return 0
+    files = [p for p in folder.iterdir() if p.is_file()]
+    if pattern == "*":
+        return len(files)
+    ext = pattern.lstrip("*").lower()
+    return sum(p.suffix.lower() == ext for p in files)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=os.environ.get("DATA_ROOT", "data") + "/raw")
@@ -40,7 +55,7 @@ def main():
     root = Path(args.root)
     rows = []
     for folder, pattern, n in EXPECTED:
-        found = len(list((root / folder).glob(pattern))) if (root / folder).exists() else 0
+        found = count_files(root / folder, pattern)
         rows.append({"folder": folder, "expected": n, "found": found, "ok": found == n})
     df = pd.DataFrame(rows)
     print(df.to_string(index=False))
