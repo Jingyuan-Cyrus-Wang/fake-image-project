@@ -1,12 +1,12 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-29 (Phase 1: code done, waiting for Colab run of notebook 00)_
+_Last updated: 2026-11-30 (Phase 1 done)_
 
 ## Status
 | Phase | State |
 |---|---|
 | 0. Hardware check + plan | ✅ done |
-| 1. Setup + data download | 🔄 code done + smoke-tested locally; **user runs `notebooks/00_colab_setup_download.ipynb` in Colab** |
+| 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
 | 2. EDA | not started |
 | 3. Task 1 classification | not started |
 | 4. Task 2 segmentation | not started |
@@ -15,9 +15,8 @@ _Last updated: 2026-11-29 (Phase 1: code done, waiting for Colab run of notebook
 | 7. Slides | not started |
 | 8. Final check | not started |
 
-**Running:** nothing locally. Waiting for the user to run notebook 00 in Colab.
-**Next:** when `results/data_summary/` + `results/env/benchmark.json` come back: write `configs/` for Task 1/2
-from the measured throughput, then Phase 2 (EDA notebook).
+**Running:** nothing.
+**Next:** Phase 2 – EDA notebook (`notebooks/01_eda.ipynb`): write + smoke-test locally, user runs it in Colab.
 
 ## Phase 1 log (2026-11-29)
 **Done**
@@ -31,6 +30,14 @@ from the measured throughput, then Phase 2 (EDA notebook).
 - `scripts/make_colab_bundle.sh`, `scripts/colab_bootstrap.sh`, `notebooks/00_colab_setup_download.ipynb`.
 - Smoke test: notebook 00 executed end-to-end locally (download 54–400 files per dataset, summary, benchmark on MPS).
   Smoke outputs go to `results_smoke/` (git-ignored) so they can never be mistaken for real results.
+
+**Colab run of notebook 00 (2026-11-30, bundle commit 7f0ce46, NVIDIA L4 24 GB, torch 2.14.1+cu130, Python 3.13)**
+- Full download complete: `results/data_summary/download_check.json` → all 47 folders match the expected counts.
+- First run failed only in the count check (`.JPEG` vs `*.jpeg` on case-sensitive Linux); fixed, re-run passed.
+- Benchmark → `results/env/benchmark.json`; decisions in `configs/compute.yaml` (ResNet-50 stays, CLIP ViT-L/14
+  affordable → main Model B, both seg models at 512 px; SegFormer-B2 bs16 uses 14.9 GB → T4 needs bs 8 + accum 2).
+- Colab versions differ slightly from local (torch 2.14.1 vs 2.15.0, transformers 5.22.1 vs 5.24.1, Python 3.13 vs 3.11);
+  recorded in `results/env/pip_freeze_00.txt`.
 
 **Verified dataset facts (remote listings, 2026-11-29)**
 | Dataset | What is actually there |

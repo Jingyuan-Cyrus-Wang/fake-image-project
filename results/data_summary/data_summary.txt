@@ -1,0 +1,64 @@
+
+=== casia_kaggle: 25228 files, 2.92 GB
+  New folder/IMAGE/Au                                             7491 files    1531.7 MB  {'.png': 7491}
+  New folder/IMAGE/Tp                                             5123 files    1373.6 MB  {'.png': 5123}
+  New folder/MASK/Au                                              7491 files       3.3 MB  {'.png': 7491}
+  New folder/MASK/Tp                                              5123 files       7.0 MB  {'.png': 5123}
+
+=== casia_tp: 10247 files, 3.16 GB
+  .                                                                  1 files       0.5 MB  {'.csv': 1}
+  images                                                          5123 files    3149.3 MB  {'.jpg': 2064, '.tif': 3059}
+  masks                                                           5123 files       7.0 MB  {'.png': 5123}
+
+=== cifake: 120000 files, 0.11 GB
+  test/FAKE                                                      10000 files       9.2 MB  {'.jpg': 10000}
+  test/REAL                                                      10000 files       9.2 MB  {'.jpg': 10000}
+  train/FAKE                                                     50000 files      46.2 MB  {'.jpg': 50000}
+  train/REAL                                                     50000 files      46.0 MB  {'.jpg': 50000}
+
+=== cocoglide: 1537 files, 0.12 GB
+  .                                                                  1 files       0.1 MB  {'.csv': 1}
+  fake/images                                                      512 files      60.1 MB  {'.png': 512}
+  fake/masks                                                       512 files       0.5 MB  {'.png': 512}
+  real/images                                                      512 files      62.4 MB  {'.png': 512}
+
+=== tiny_genimage: 35000 files, 8.36 GB
+  imagenet_ai_0419_biggan/train/ai                                2000 files      59.6 MB  {'.png': 2000}
+  imagenet_ai_0419_biggan/train/nature                            2000 files     226.3 MB  {'.jpeg': 2000}
+  imagenet_ai_0419_biggan/val/ai                                   500 files      14.8 MB  {'.png': 500}
+  imagenet_ai_0419_biggan/val/nature                               500 files      68.6 MB  {'.jpeg': 500}
+  imagenet_ai_0419_vqdm/train/ai                                  2000 files     226.5 MB  {'.png': 2000}
+  imagenet_ai_0419_vqdm/train/nature                              2000 files     224.9 MB  {'.jpeg': 2000}
+  imagenet_ai_0419_vqdm/val/ai                                     500 files      56.6 MB  {'.png': 500}
+  imagenet_ai_0419_vqdm/val/nature                                 500 files      72.1 MB  {'.jpeg': 500}
+  imagenet_ai_0424_sdv5/train/ai                                  2000 files     918.6 MB  {'.png': 2000}
+  imagenet_ai_0424_sdv5/train/nature                              2000 files     226.2 MB  {'.jpeg': 2000}
+  imagenet_ai_0424_sdv5/val/ai                                     500 files     228.4 MB  {'.png': 500}
+  imagenet_ai_0424_sdv5/val/nature                                 500 files      68.9 MB  {'.jpeg': 500}
+  imagenet_ai_0424_wukong/train/ai                                2000 files     930.7 MB  {'.png': 2000}
+  imagenet_ai_0424_wukong/train/nature                            2000 files     229.2 MB  {'.jpeg': 2000}
+  imagenet_ai_0424_wukong/val/ai                                   500 files     232.6 MB  {'.png': 500}
+  imagenet_ai_0424_wukong/val/nature                               500 files      66.3 MB  {'.jpeg': 500}
+  imagenet_ai_0508_adm/train/ai                                   2000 files     237.5 MB  {'.png': 2000}
+  imagenet_ai_0508_adm/train/nature                               2000 files     227.8 MB  {'.jpeg': 2000}
+  imagenet_ai_0508_adm/val/ai                                      500 files      60.2 MB  {'.png': 500}
+  imagenet_ai_0508_adm/val/nature                                  500 files      66.1 MB  {'.jpeg': 500}
+  imagenet_glide/train/ai                                         2000 files     155.6 MB  {'.png': 2000}
+  imagenet_glide/train/nature                                     2000 files     231.7 MB  {'.jpeg': 2000}
+  imagenet_glide/val/ai                                            500 files      38.6 MB  {'.png': 500}
+  imagenet_glide/val/nature                                        500 files      66.6 MB  {'.jpeg': 500}
+  imagenet_midjourney/train/ai                                    2000 files    2504.8 MB  {'.png': 2000}
+  imagenet_midjourney/train/nature                                2000 files     222.8 MB  {'.jpeg': 2000}
+  imagenet_midjourney/val/ai                                       500 files     631.5 MB  {'.png': 500}
+  imagenet_midjourney/val/nature                                   500 files      64.3 MB  {'.jpeg': 500}
+
+=== unbiased_tiny_genimage: 23329 files, 2.53 GB
+  .                                                                  1 files       0.3 MB  {'.csv': 1}
+  ADM                                                             2500 files      69.7 MB  {'.jpg': 2500}
+  BigGAN                                                          2500 files      21.7 MB  {'.jpg': 2500}
+  Midjourney                                                      2500 files     719.7 MB  {'.jpg': 2500}
+  Nature                                                          5828 files     967.7 MB  {'.jpeg': 5828}
+  VQDM                                                            2500 files      75.9 MB  {'.jpg': 2500}
+  glide                                                           2500 files      46.8 MB  {'.jpg': 2500}
+  stable_diffusion_v_1_5                                          2500 files     306.9 MB  {'.jpg': 2500}
+  wukong                                                          2500 files     320.0 MB  {'.jpg': 2500}

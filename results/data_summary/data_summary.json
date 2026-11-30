@@ -1,0 +1,379 @@
+{
+  "casia_kaggle": {
+    "New folder/IMAGE/Au": {
+      "files": 7491,
+      "MB": 1531.71,
+      "ext": {
+        ".png": 7491
+      }
+    },
+    "New folder/IMAGE/Tp": {
+      "files": 5123,
+      "MB": 1373.64,
+      "ext": {
+        ".png": 5123
+      }
+    },
+    "New folder/MASK/Au": {
+      "files": 7491,
+      "MB": 3.3,
+      "ext": {
+        ".png": 7491
+      }
+    },
+    "New folder/MASK/Tp": {
+      "files": 5123,
+      "MB": 7.05,
+      "ext": {
+        ".png": 5123
+      }
+    }
+  },
+  "casia_tp": {
+    ".": {
+      "files": 1,
+      "MB": 0.54,
+      "ext": {
+        ".csv": 1
+      }
+    },
+    "images": {
+      "files": 5123,
+      "MB": 3149.27,
+      "ext": {
+        ".jpg": 2064,
+        ".tif": 3059
+      }
+    },
+    "masks": {
+      "files": 5123,
+      "MB": 7.03,
+      "ext": {
+        ".png": 5123
+      }
+    }
+  },
+  "cifake": {
+    "test/FAKE": {
+      "files": 10000,
+      "MB": 9.24,
+      "ext": {
+        ".jpg": 10000
+      }
+    },
+    "test/REAL": {
+      "files": 10000,
+      "MB": 9.21,
+      "ext": {
+        ".jpg": 10000
+      }
+    },
+    "train/FAKE": {
+      "files": 50000,
+      "MB": 46.23,
+      "ext": {
+        ".jpg": 50000
+      }
+    },
+    "train/REAL": {
+      "files": 50000,
+      "MB": 46.04,
+      "ext": {
+        ".jpg": 50000
+      }
+    }
+  },
+  "cocoglide": {
+    ".": {
+      "files": 1,
+      "MB": 0.12,
+      "ext": {
+        ".csv": 1
+      }
+    },
+    "fake/images": {
+      "files": 512,
+      "MB": 60.06,
+      "ext": {
+        ".png": 512
+      }
+    },
+    "fake/masks": {
+      "files": 512,
+      "MB": 0.47,
+      "ext": {
+        ".png": 512
+      }
+    },
+    "real/images": {
+      "files": 512,
+      "MB": 62.4,
+      "ext": {
+        ".png": 512
+      }
+    }
+  },
+  "tiny_genimage": {
+    "imagenet_ai_0419_biggan/train/ai": {
+      "files": 2000,
+      "MB": 59.57,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_ai_0419_biggan/train/nature": {
+      "files": 2000,
+      "MB": 226.3,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_ai_0419_biggan/val/ai": {
+      "files": 500,
+      "MB": 14.8,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_ai_0419_biggan/val/nature": {
+      "files": 500,
+      "MB": 68.57,
+      "ext": {
+        ".jpeg": 500
+      }
+    },
+    "imagenet_ai_0419_vqdm/train/ai": {
+      "files": 2000,
+      "MB": 226.49,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_ai_0419_vqdm/train/nature": {
+      "files": 2000,
+      "MB": 224.94,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_ai_0419_vqdm/val/ai": {
+      "files": 500,
+      "MB": 56.64,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_ai_0419_vqdm/val/nature": {
+      "files": 500,
+      "MB": 72.14,
+      "ext": {
+        ".jpeg": 500
+      }
+    },
+    "imagenet_ai_0424_sdv5/train/ai": {
+      "files": 2000,
+      "MB": 918.62,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_ai_0424_sdv5/train/nature": {
+      "files": 2000,
+      "MB": 226.2,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_ai_0424_sdv5/val/ai": {
+      "files": 500,
+      "MB": 228.36,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_ai_0424_sdv5/val/nature": {
+      "files": 500,
+      "MB": 68.9,
+      "ext": {
+        ".jpeg": 500
+      }
+    },
+    "imagenet_ai_0424_wukong/train/ai": {
+      "files": 2000,
+      "MB": 930.71,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_ai_0424_wukong/train/nature": {
+      "files": 2000,
+      "MB": 229.24,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_ai_0424_wukong/val/ai": {
+      "files": 500,
+      "MB": 232.56,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_ai_0424_wukong/val/nature": {
+      "files": 500,
+      "MB": 66.26,
+      "ext": {
+        ".jpeg": 500
+      }
+    },
+    "imagenet_ai_0508_adm/train/ai": {
+      "files": 2000,
+      "MB": 237.53,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_ai_0508_adm/train/nature": {
+      "files": 2000,
+      "MB": 227.77,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_ai_0508_adm/val/ai": {
+      "files": 500,
+      "MB": 60.18,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_ai_0508_adm/val/nature": {
+      "files": 500,
+      "MB": 66.07,
+      "ext": {
+        ".jpeg": 500
+      }
+    },
+    "imagenet_glide/train/ai": {
+      "files": 2000,
+      "MB": 155.56,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_glide/train/nature": {
+      "files": 2000,
+      "MB": 231.66,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_glide/val/ai": {
+      "files": 500,
+      "MB": 38.58,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_glide/val/nature": {
+      "files": 500,
+      "MB": 66.57,
+      "ext": {
+        ".jpeg": 500
+      }
+    },
+    "imagenet_midjourney/train/ai": {
+      "files": 2000,
+      "MB": 2504.8,
+      "ext": {
+        ".png": 2000
+      }
+    },
+    "imagenet_midjourney/train/nature": {
+      "files": 2000,
+      "MB": 222.79,
+      "ext": {
+        ".jpeg": 2000
+      }
+    },
+    "imagenet_midjourney/val/ai": {
+      "files": 500,
+      "MB": 631.48,
+      "ext": {
+        ".png": 500
+      }
+    },
+    "imagenet_midjourney/val/nature": {
+      "files": 500,
+      "MB": 64.27,
+      "ext": {
+        ".jpeg": 500
+      }
+    }
+  },
+  "unbiased_tiny_genimage": {
+    ".": {
+      "files": 1,
+      "MB": 0.3,
+      "ext": {
+        ".csv": 1
+      }
+    },
+    "ADM": {
+      "files": 2500,
+      "MB": 69.72,
+      "ext": {
+        ".jpg": 2500
+      }
+    },
+    "BigGAN": {
+      "files": 2500,
+      "MB": 21.67,
+      "ext": {
+        ".jpg": 2500
+      }
+    },
+    "Midjourney": {
+      "files": 2500,
+      "MB": 719.7,
+      "ext": {
+        ".jpg": 2500
+      }
+    },
+    "Nature": {
+      "files": 5828,
+      "MB": 967.68,
+      "ext": {
+        ".jpeg": 5828
+      }
+    },
+    "VQDM": {
+      "files": 2500,
+      "MB": 75.93,
+      "ext": {
+        ".jpg": 2500
+      }
+    },
+    "glide": {
+      "files": 2500,
+      "MB": 46.82,
+      "ext": {
+        ".jpg": 2500
+      }
+    },
+    "stable_diffusion_v_1_5": {
+      "files": 2500,
+      "MB": 306.87,
+      "ext": {
+        ".jpg": 2500
+      }
+    },
+    "wukong": {
+      "files": 2500,
+      "MB": 319.96,
+      "ext": {
+        ".jpg": 2500
+      }
+    }
+  }
+}

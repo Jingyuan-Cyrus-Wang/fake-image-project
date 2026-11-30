@@ -1,0 +1,36 @@
+# Compute decisions, based on results/env/benchmark.json (Colab Pro, NVIDIA L4 24 GB, AMP fp16, 2026-11-30).
+# Measured throughput (random weights, GPU only, data loading not included):
+#   resnet50 train 224px bs64      406 img/s   3.3 GB
+#   efficientnet_b0 train 224 bs64 699 img/s   3.0 GB
+#   CLIP ViT-B/16 inference bs128  631 img/s   1.4 GB
+#   CLIP ViT-L/14 inference bs64   161 img/s   2.5 GB
+#   U-Net R34 train 512px bs16      60 img/s   4.2 GB
+#   SegFormer-B2 train 512px bs16   31 img/s  14.9 GB
+# Consequences:
+#  * Task 1 Model A stays ResNet-50 (spec's first choice): ~1 min/epoch on GenImage, ~4 min/epoch on all CIFAKE.
+#  * Task 1 Model B: ViT-L/14 is affordable (UnivFD's backbone) -> main Model B = ViT-L/14; ViT-B/16 kept as a
+#    cheaper comparison. Features cached to Drive (features/).
+#  * Task 2 at 512 px for both models. SegFormer-B2 bs16 needs ~15 GB -> on a T4 (16 GB) use bs 8 + grad accum 2.
+#  * Data loading (JPEG decode on Colab CPUs) is likely the real bottleneck; use num_workers = all CPUs,
+#    pin_memory, persistent_workers.
+device: cuda
+amp: true
+num_workers: auto        # os.cpu_count()
+gpu_profiles:
+  L4:   {seg_batch: 16, segformer_batch: 16, grad_accum: 1}
+  A100: {seg_batch: 16, segformer_batch: 16, grad_accum: 1}
+  T4:   {seg_batch: 16, segformer_batch: 8,  grad_accum: 2}
+task1:
+  model_a: {arch: resnet50, img_size: 224, batch: 64}
+  model_b: {backbones: [clip_vit_l14, clip_vit_b16], main: clip_vit_l14, img_size: 224}
+  model_c: {arch: dual_branch_rgb_fft, img_size: 224, batch: 64}
+task2:
+  img_size: 512
+  unet: {encoder: resnet34, batch: 16}
+  segformer: {encoder: nvidia/mit-b2, batch: 16}
+smoke:        # local CPU/MPS smoke tests (CLAUDE.md rule 4)
+  n_images: 200
+  epochs: 1
+  img_size_cls: 64
+  img_size_seg: 128
+  pretrained: false

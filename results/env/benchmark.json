@@ -1,0 +1,71 @@
+{
+  "info": {
+    "device": "cuda",
+    "torch": "2.14.1+cu130",
+    "python": "3.13.16",
+    "gpu": "NVIDIA L4",
+    "gpu_mem_GB": 23.7
+  },
+  "results": [
+    {
+      "model": "resnet50",
+      "mode": "train",
+      "img_size": 224,
+      "batch": 64,
+      "amp": true,
+      "img_per_s": 406.0,
+      "params_M": 23.51,
+      "peak_mem_GB": 3.32
+    },
+    {
+      "model": "efficientnet_b0",
+      "mode": "train",
+      "img_size": 224,
+      "batch": 64,
+      "amp": true,
+      "img_per_s": 699.0,
+      "params_M": 4.01,
+      "peak_mem_GB": 2.98
+    },
+    {
+      "model": "clip_vit_b16",
+      "mode": "inference",
+      "img_size": 224,
+      "batch": 128,
+      "amp": true,
+      "img_per_s": 630.7,
+      "params_M": 85.8,
+      "peak_mem_GB": 1.4
+    },
+    {
+      "model": "clip_vit_l14",
+      "mode": "inference",
+      "img_size": 224,
+      "batch": 64,
+      "amp": true,
+      "img_per_s": 161.0,
+      "params_M": 303.18,
+      "peak_mem_GB": 2.54
+    },
+    {
+      "model": "unet_r34",
+      "mode": "train",
+      "img_size": 512,
+      "batch": 16,
+      "amp": true,
+      "img_per_s": 60.2,
+      "params_M": 24.44,
+      "peak_mem_GB": 4.23
+    },
+    {
+      "model": "segformer_b2",
+      "mode": "train",
+      "img_size": 512,
+      "batch": 16,
+      "amp": true,
+      "img_per_s": 30.8,
+      "params_M": 27.35,
+      "peak_mem_GB": 14.89
+    }
+  ]
+}
