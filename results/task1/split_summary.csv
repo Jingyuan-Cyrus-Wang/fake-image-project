@@ -1,0 +1,12 @@
+dataset,split,real,fake
+cifake,test,10000,10000
+cifake,train,45000,45000
+cifake,val,5000,5000
+tiny_genimage,excluded_overlap,11,334
+tiny_genimage,excluded_small,159,0
+tiny_genimage,test,479,166
+tiny_genimage,train,1666,1800
+tiny_genimage,val,185,200
+unbiased_tiny_genimage,test,874,2625
+unbiased_tiny_genimage,train,4080,12250
+unbiased_tiny_genimage,val,874,2625

@@ -1,0 +1,56 @@
+{
+  "backbone": "openai/clip-vit-base-patch16",
+  "smoke": false,
+  "heads": {
+    "cifake": {
+      "val_auc": 0.98616784,
+      "C": 1.0,
+      "n_train": 90000
+    },
+    "genimage": {
+      "val_auc": 0.999018415604228,
+      "C": 0.1,
+      "n_train": 16330
+    },
+    "gen_ADM": {
+      "val_auc": 1.0,
+      "C": 0.1,
+      "n_train": 3500
+    },
+    "gen_BigGAN": {
+      "val_auc": 1.0,
+      "C": 0.01,
+      "n_train": 3500
+    },
+    "gen_GLIDE": {
+      "val_auc": 0.9997155555555556,
+      "C": 1.0,
+      "n_train": 3500
+    },
+    "gen_Midjourney": {
+      "val_auc": 0.9995662222222222,
+      "C": 1.0,
+      "n_train": 3500
+    },
+    "gen_SD1.5": {
+      "val_auc": 0.9999928888888888,
+      "C": 1.0,
+      "n_train": 3500
+    },
+    "gen_VQDM": {
+      "val_auc": 1.0,
+      "C": 0.1,
+      "n_train": 3500
+    },
+    "gen_Wukong": {
+      "val_auc": 0.9999146666666667,
+      "C": 10.0,
+      "n_train": 3500
+    },
+    "attribution": {
+      "val_auc_ovr": 0.9837989358032948,
+      "C": 0.01,
+      "n_train": 16330
+    }
+  }
+}

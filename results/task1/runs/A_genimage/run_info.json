@@ -1,0 +1,24 @@
+{
+  "run": "A_genimage",
+  "model": "model_a",
+  "train_set": "unb_all",
+  "epochs": 8,
+  "model_cfg": {
+    "arch": "resnet50",
+    "pretrained": true,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch": 64
+  },
+  "img_size": 224,
+  "n_train": 16330,
+  "n_val": 3499,
+  "n_train_fake": 12250,
+  "best_epoch": 3,
+  "best_val_auc": 0.9991796883513131,
+  "train_minutes_this_session": 6.2,
+  "device": "cuda",
+  "gpu": "NVIDIA L4",
+  "smoke": false,
+  "params_M": 23.51
+}

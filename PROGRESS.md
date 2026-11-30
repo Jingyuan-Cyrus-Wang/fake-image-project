@@ -1,6 +1,6 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 3: Colab run finished; waiting for `results/task1/` download)_
+_Last updated: 2026-11-30 (Phase 3 done; Phase 4 + 5 running in Colab, notebook 03)_
 
 ## Status
 | Phase | State |
@@ -8,7 +8,7 @@ _Last updated: 2026-11-30 (Phase 3: Colab run finished; waiting for `results/tas
 | 0. Hardware check + plan | ✅ done |
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
-| 3. Task 1 classification | 🔄 Colab run done (2026-11-30, L4, bundle 9c530ed, 0 errors); executed notebook in repo; **waiting for `results/task1/` from Drive** → interpretations |
+| 3. Task 1 classification | ✅ done (Colab run 2026-11-30, L4, bundle 9c530ed); results in `results/task1/`, interpretations in notebook 02 |
 | 4. Task 2 segmentation | 🔄 code done + smoke-tested; **user runs `notebooks/03_task2_and_deploy.ipynb` in Colab** |
 | 5. Model operations | 🔄 ONNX export / parity / latency in notebook 03 (Colab); FastAPI, Gradio, Docker, MLOPS.md still to do (local) |
 | 6. Report | not started |
@@ -16,8 +16,10 @@ _Last updated: 2026-11-30 (Phase 3: Colab run finished; waiting for `results/tas
 | 8. Final check | not started |
 
 **Running:** notebook 03 (Phase 4 + 5 Colab part) on the user's Colab.
-**Next:** user downloads `results/task1/` from Drive → move into repo, write the interpretation cells of notebook
-02 from those files, commit Phase 3. After notebook 03: same for `results/task2/` + `results/deploy/`.
+**Next:** when notebook 03 finishes: user downloads `results/` (task2 + deploy) → move into repo, check metrics,
+write interpretations, commit Phase 4. Meanwhile (local): Phase 5 FastAPI / Gradio / Docker / MLOPS.md.
+Note: Task 1 champion by the pre-fixed rule (best unb_test AUC) will be **C_genimage** (AUC 0.9999), although C is
+the least robust model (robustness section) – say so in the report.
 
 ## Phase 4 + 5 (Colab part) log (2026-11-29)
 User asked for Phases 4 and 5 in one notebook so it can run overnight → `notebooks/03_task2_and_deploy.ipynb`.
@@ -66,7 +68,8 @@ Grad-CAM, tensor hooks), `src/metrics.py`, `src/report_task1.py` (all tables/fig
 **Colab run (2026-11-30)**: completed, 0 errors (the first attempt had disconnected, known issue 9; the
 re-run resumed from the cached steps). Executed notebook: `notebooks/02_task1_results.ipynb` (run with bundle 9c530ed,
 i.e. without the Drive-logging change of dbf96cd, which only affects logging).
-**First read of the numbers (from the notebook outputs; files still to be copied into `results/task1/`):**
+**Results** (`results/task1/`, downloaded from Drive; `src.report_task1` re-run locally on the saved predictions
+reproduces summary.json and all CSVs byte for byte). Interpretations are in notebook 02. Key points:
 - Unbiased GenImage is near the ceiling for every model (test AUC 0.998–1.000) and so is the cross-generator
   matrix (train on one generator, AUC ≥ 0.92 on every other one; most cells 0.99–1.00). Checked for leakage: the
   split is a pHash-group split and the shared real pool is split once, so no image is in both train and test.
@@ -76,7 +79,12 @@ i.e. without the Drive-logging change of dbf96cd, which only affects logging).
   SD1.5 images (other real pipeline) drops to balanced accuracy 0.82, and after re-saving those as JPEG (any
   quality) its real-image accuracy falls to 0.38–0.66 while fakes stay ~0.99. Report must present the GenImage
   numbers as an upper bound for this dataset, not as real-world performance (→ known issue 10).
-- Robustness: blur σ ≥ 1 and 0.25× down-scaling push all models close to chance; JPEG re-compression hurts C most.
+- Cross-generator: AUC stays ≥ 0.92 but fake recall at threshold 0.5 can collapse (CLIP L/14 trained on BigGAN finds
+  0.3 % of SD1.5 fakes) → ranking transfers, threshold does not.
+- Robustness: blur σ ≥ 1 and 0.25× down-scaling push all models close to chance, mostly by calling REAL images
+  fake (supports the real-pipeline shortcut); JPEG re-compression hurts C most, A is the most robust.
+- C's FFT branch adds nothing on GenImage (RGB-only ablation has the same confusion matrix); CIFAKE dedup changes
+  no metric by > 0.001; CLIP 8-class attribution 87.5 % (errors within model families, e.g. SD1.5 ↔ Wukong).
 - Original-GenImage bias confirmed: A_orig_sd15 detects 98.8 % of PNG fakes but only 28 % once they are saved as JPEG q50.
 **Smoke test**: every run trained 1 epoch on ≤200 sample images, all eval sets / perturbations, CLIP probe with a
 tiny random CLIP, Grad-CAM, report; notebook 02 executed locally: 0 errors, 10 figures. Resume + skip verified.

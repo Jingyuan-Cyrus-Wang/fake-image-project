@@ -1,0 +1,30 @@
+{
+  "run": "C_genimage_rgb",
+  "model": "model_c",
+  "train_set": "unb_all",
+  "epochs": 20,
+  "branches": [
+    "rgb"
+  ],
+  "model_cfg": {
+    "arch": "dual_branch",
+    "branches": [
+      "rgb",
+      "fft"
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch": 64
+  },
+  "img_size": 224,
+  "n_train": 16330,
+  "n_val": 3499,
+  "n_train_fake": 12250,
+  "best_epoch": 19,
+  "best_val_auc": 0.999978206385529,
+  "train_minutes_this_session": 11.0,
+  "device": "cuda",
+  "gpu": "NVIDIA L4",
+  "smoke": false,
+  "params_M": 1.21
+}

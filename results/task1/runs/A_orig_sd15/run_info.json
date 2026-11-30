@@ -1,0 +1,24 @@
+{
+  "run": "A_orig_sd15",
+  "model": "model_a",
+  "train_set": "orig_SD1.5",
+  "epochs": 10,
+  "model_cfg": {
+    "arch": "resnet50",
+    "pretrained": true,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "batch": 64
+  },
+  "img_size": 224,
+  "n_train": 3466,
+  "n_val": 385,
+  "n_train_fake": 1800,
+  "best_epoch": 8,
+  "best_val_auc": 0.9910675675675675,
+  "train_minutes_this_session": 2.1,
+  "device": "cuda",
+  "gpu": "NVIDIA L4",
+  "smoke": false,
+  "params_M": 23.51
+}

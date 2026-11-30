@@ -1,0 +1,218 @@
+{
+  "in_distribution": [
+    {
+      "dataset": "cifake",
+      "model": "A: ResNet-50 (fine-tuned)",
+      "accuracy": 0.9714,
+      "f1": 0.9716,
+      "roc_auc": 0.9964
+    },
+    {
+      "dataset": "cifake",
+      "model": "B: CLIP ViT-L/14 + linear",
+      "accuracy": 0.9537,
+      "f1": 0.9537,
+      "roc_auc": 0.9911
+    },
+    {
+      "dataset": "cifake",
+      "model": "B: CLIP ViT-B/16 + linear",
+      "accuracy": 0.9438,
+      "f1": 0.9437,
+      "roc_auc": 0.9871
+    },
+    {
+      "dataset": "cifake",
+      "model": "C: dual-branch RGB+FFT (ours)",
+      "accuracy": 0.9666,
+      "f1": 0.9665,
+      "roc_auc": 0.995
+    },
+    {
+      "dataset": "genimage",
+      "model": "A: ResNet-50 (fine-tuned)",
+      "accuracy": 0.988,
+      "f1": 0.992,
+      "roc_auc": 0.9984
+    },
+    {
+      "dataset": "genimage",
+      "model": "B: CLIP ViT-L/14 + linear",
+      "accuracy": 0.9937,
+      "f1": 0.9958,
+      "roc_auc": 0.999
+    },
+    {
+      "dataset": "genimage",
+      "model": "B: CLIP ViT-B/16 + linear",
+      "accuracy": 0.9954,
+      "f1": 0.997,
+      "roc_auc": 0.9992
+    },
+    {
+      "dataset": "genimage",
+      "model": "C: dual-branch RGB+FFT (ours)",
+      "accuracy": 0.9971,
+      "f1": 0.9981,
+      "roc_auc": 0.9999
+    },
+    {
+      "dataset": "genimage",
+      "model": "C ablation: RGB branch only",
+      "accuracy": 0.9971,
+      "f1": 0.9981,
+      "roc_auc": 1.0
+    },
+    {
+      "dataset": "genimage",
+      "model": "C ablation: FFT branch only",
+      "accuracy": 0.9606,
+      "f1": 0.9734,
+      "roc_auc": 0.9891
+    }
+  ],
+  "cross_generator_trained_on_SD1.5_mean_auc_other_generators": {
+    "A: ResNet-50 (fine-tuned)": 0.9859,
+    "B: CLIP ViT-B/16 + linear": 0.9984,
+    "B: CLIP ViT-L/14 + linear": 0.9954,
+    "C: dual-branch RGB+FFT (ours)": 0.9537
+  },
+  "bias_experiment": [
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_100",
+      "fake_detected": 0.994,
+      "real_correct": 0.9228,
+      "balanced_accuracy": 0.9584
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_50",
+      "fake_detected": 0.2831,
+      "real_correct": 0.9854,
+      "balanced_accuracy": 0.6343
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_60",
+      "fake_detected": 0.3373,
+      "real_correct": 0.9833,
+      "balanced_accuracy": 0.6603
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_70",
+      "fake_detected": 0.4518,
+      "real_correct": 0.9791,
+      "balanced_accuracy": 0.7155
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_80",
+      "fake_detected": 0.6145,
+      "real_correct": 0.977,
+      "balanced_accuracy": 0.7957
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_90",
+      "fake_detected": 0.7892,
+      "real_correct": 0.9624,
+      "balanced_accuracy": 0.8758
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "jpeg_95",
+      "fake_detected": 0.8795,
+      "real_correct": 0.952,
+      "balanced_accuracy": 0.9158
+    },
+    {
+      "trained_on": "original (fake=PNG, real=JPEG)",
+      "variant": "none",
+      "fake_detected": 0.988,
+      "real_correct": 0.9415,
+      "balanced_accuracy": 0.9647
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_100",
+      "fake_detected": 0.994,
+      "real_correct": 0.6597,
+      "balanced_accuracy": 0.8268
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_50",
+      "fake_detected": 0.994,
+      "real_correct": 0.382,
+      "balanced_accuracy": 0.688
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_60",
+      "fake_detected": 0.994,
+      "real_correct": 0.3925,
+      "balanced_accuracy": 0.6932
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_70",
+      "fake_detected": 1.0,
+      "real_correct": 0.4656,
+      "balanced_accuracy": 0.7328
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_80",
+      "fake_detected": 0.988,
+      "real_correct": 0.4676,
+      "balanced_accuracy": 0.7278
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_90",
+      "fake_detected": 1.0,
+      "real_correct": 0.5219,
+      "balanced_accuracy": 0.761
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "jpeg_95",
+      "fake_detected": 1.0,
+      "real_correct": 0.6367,
+      "balanced_accuracy": 0.8184
+    },
+    {
+      "trained_on": "unbiased (all JPEG q96)",
+      "variant": "none",
+      "fake_detected": 0.8072,
+      "real_correct": 0.8372,
+      "balanced_accuracy": 0.8222
+    }
+  ],
+  "bias_original_model_on_unbiased_SD1.5_test": {
+    "n": 1249,
+    "n_fake": 375,
+    "accuracy": 0.956,
+    "balanced_accuracy": 0.9594,
+    "precision": 0.8941,
+    "recall": 0.968,
+    "f1": 0.9296,
+    "roc_auc": 0.9933,
+    "tn": 831,
+    "fp": 43,
+    "fn": 12,
+    "tp": 363
+  },
+  "attribution": {
+    "B_l14": {
+      "accuracy": 0.874821377536439,
+      "n": 3499
+    },
+    "B_b16": {
+      "accuracy": 0.8671048871106031,
+      "n": 3499
+    }
+  }
+}

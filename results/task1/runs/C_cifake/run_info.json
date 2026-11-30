@@ -1,0 +1,27 @@
+{
+  "run": "C_cifake",
+  "model": "model_c",
+  "train_set": "cifake",
+  "epochs": 5,
+  "img_size": 32,
+  "model_cfg": {
+    "arch": "dual_branch",
+    "branches": [
+      "rgb",
+      "fft"
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch": 64
+  },
+  "n_train": 90000,
+  "n_val": 10000,
+  "n_train_fake": 45000,
+  "best_epoch": 4,
+  "best_val_auc": 0.9960933000000001,
+  "train_minutes_this_session": 1.9,
+  "device": "cuda",
+  "gpu": "NVIDIA L4",
+  "smoke": false,
+  "params_M": 2.41
+}
