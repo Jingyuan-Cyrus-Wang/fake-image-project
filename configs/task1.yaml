@@ -1,0 +1,75 @@
+# Task 1 – real vs AI-generated image classification. Everything Phase 3 runs is defined here.
+# Compute choices follow configs/compute.yaml (Colab Pro, NVIDIA L4). EDA findings that shaped this file:
+#  * every GenImage generator has one fixed image size -> fixed-size crops at native resolution (no whole-image
+#    resize); images whose short side is < crop are first up-scaled to the crop size (affects BigGAN 128 px only,
+#    plus a few small original-GenImage photos, which are excluded from the bias experiment instead).
+#  * unbiased GenImage has 5,828 real vs 17,500 fake -> class-balanced loss weights.
+#  * CIFAKE has duplicate groups across its official train/test split -> also report a de-duplicated test set.
+seed: 42
+crop: 224                 # crop size for GenImage, and resize target for CIFAKE (Models A and B)
+num_workers: auto         # = min(12, os.cpu_count())
+
+splits:
+  fractions: {train: 0.70, val: 0.15, test: 0.15}   # unbiased GenImage (per generator and for the real pool)
+  cifake_val_fraction: 0.10                        # taken from CIFAKE's official train split
+  orig_val_fraction: 0.10                          # taken from the original GenImage SD1.5 train split
+  orig_min_side: 224                               # bias experiment: drop images smaller than the crop
+  cross_gen_train_generator: SD1.5                 # spec suggests SD v1.4, which neither GenImage version contains
+
+models:
+  model_a:   {arch: resnet50, pretrained: true, lr: 1.0e-4, weight_decay: 1.0e-4, batch: 64}
+  model_c:   {arch: dual_branch, branches: [rgb, fft], lr: 1.0e-3, weight_decay: 1.0e-4, batch: 64}
+
+# One training run per entry. train_set names are defined in src/data/splits_task1.py.
+runs:
+  A_cifake:         {model: model_a, train_set: cifake,    epochs: 3}
+  A_genimage:       {model: model_a, train_set: unb_all,   epochs: 8}
+  A_sd15:           {model: model_a, train_set: unb_SD1.5, epochs: 10}   # cross-generator row + bias experiment ("unbiased")
+  A_orig_sd15:      {model: model_a, train_set: orig_SD1.5, epochs: 10}  # bias experiment ("original": fake=PNG, real=JPEG)
+  C_cifake:         {model: model_c, train_set: cifake,    epochs: 5, img_size: 32}   # native 32x32, no up-sampling
+  C_genimage:       {model: model_c, train_set: unb_all,   epochs: 20}
+  C_sd15:           {model: model_c, train_set: unb_SD1.5, epochs: 20}
+  C_genimage_rgb:   {model: model_c, train_set: unb_all,   epochs: 20, branches: [rgb]}   # ablation: RGB branch only
+  C_genimage_fft:   {model: model_c, train_set: unb_all,   epochs: 20, branches: [fft]}   # ablation: FFT branch only
+
+# Which evaluation sets each run is scored on (with which perturbation groups).
+evaluation:
+  A_cifake:       [cifake_test]
+  C_cifake:       [cifake_test]
+  A_genimage:     [unb_test, unb_test_robustness]
+  C_genimage:     [unb_test, unb_test_robustness]
+  C_genimage_rgb: [unb_test]
+  C_genimage_fft: [unb_test]
+  A_sd15:         [unb_test, orig_test_bias]
+  C_sd15:         [unb_test]
+  A_orig_sd15:    [orig_test_bias, unb_test]
+
+perturbations:
+  robustness:
+    jpeg: [100, 90, 80, 70, 60, 50]     # re-compress at this JPEG quality
+    scale: [0.75, 0.5, 0.25]            # down-scale by this factor (bicubic, antialiased) before cropping
+    blur: [0.5, 1.0, 2.0, 3.0]          # Gaussian blur radius (sigma, px)
+  bias:
+    jpeg: [100, 95, 90, 80, 70, 60, 50]
+
+clip:                       # Model B: frozen CLIP image encoder + logistic-regression head (UnivFD idea)
+  backbones:
+    clip_l14: openai/clip-vit-large-patch14   # main Model B (UnivFD's backbone); affordable on L4 (161 img/s)
+    clip_b16: openai/clip-vit-base-patch16    # cheaper comparison
+  batch: 128
+  C_grid: [0.01, 0.1, 1.0, 10.0]   # inverse regularisation strength, chosen on the validation split by AUC
+  # heads trained: cifake, unb_all, one per generator (full cross-generator matrix), 8-class source attribution
+
+gradcam:
+  run: A_genimage
+  eval_set: unb_test
+  per_case: 4               # examples per case: true real, true fake, false positive, false negative
+
+# Local smoke test (CLAUDE.md rule 4): tiny images, 1 epoch, random weights, random tiny CLIP.
+smoke:
+  crop: 64
+  epochs: 1
+  max_train: 200
+  batch: 16
+  pretrained: false
+  clip_backbones: {clip_l14: random-tiny}   # same key as the real run so every report path is exercised

@@ -15,6 +15,12 @@
 ## Papers
 - Ojha, Li, Lee. *Towards Universal Fake Image Detectors that Generalize Across Generative Models* (UnivFD), CVPR 2023.
 - Dong et al. *MVSS-Net: Multi-View Multi-Scale Supervised Networks for Image Manipulation Detection*, ICCV 2021 / TPAMI 2022.
+- He, Zhang, Ren, Sun. *Deep Residual Learning for Image Recognition* (ResNet), CVPR 2016 – Task 1 Model A.
+- Radford et al. *Learning Transferable Visual Models From Natural Language Supervision* (CLIP), ICML 2021 – Task 1 Model B backbone.
+- Selvaraju et al. *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization*, ICCV 2017 – our own implementation in `src/explain/gradcam.py`.
+- Durall, Keuper, Keuper. *Watch your Up-Convolution: CNN Based Generative Deep Neural Networks are Failing to Reproduce Spectral Distributions*, CVPR 2020 – motivation for the FFT branch of Model C.
+- Zhu et al. *GenImage: A Million-Scale Benchmark for Detecting AI-Generated Image*, NeurIPS 2023.
+- Bird & Lotfi. *CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images*, IEEE Access 2024.
 - Guillaro et al. *TruFor: Leveraging All-Round Clues for Trustworthy Image Forgery Detection and Localization*, CVPR 2023.
 
 ## Standards
@@ -29,5 +35,6 @@
 | Hugging Face transformers | https://github.com/huggingface/transformers | CLIP, SegFormer |
 | segmentation_models_pytorch | https://github.com/qubvel-org/segmentation_models.pytorch | U-Net |
 | ImageHash (pHash) | https://github.com/JohannesBuchner/imagehash | duplicate detection (`src/data/build_index.py`) |
+| Pretrained weights: `timm/resnet50.a1_in1k` (timm default), `openai/clip-vit-large-patch14`, `openai/clip-vit-base-patch16` | https://huggingface.co | Task 1 Models A and B |
 | remotezip | https://github.com/gtsystem/python-remotezip | partial zip reads (`src/data/kaggle_remote.py`) |
 | kaggle CLI / kagglesdk | https://github.com/Kaggle/kaggle-api | downloads |

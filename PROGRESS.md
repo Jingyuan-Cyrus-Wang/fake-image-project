@@ -1,6 +1,6 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 2 done)_
+_Last updated: 2026-11-30 (Phase 3: code done, waiting for Colab run of notebook 02)_
 
 ## Status
 | Phase | State |
@@ -8,16 +8,39 @@ _Last updated: 2026-11-30 (Phase 2 done)_
 | 0. Hardware check + plan | ✅ done |
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
-| 3. Task 1 classification | not started |
+| 3. Task 1 classification | 🔄 code done + smoke-tested; **user runs `notebooks/02_task1_results.ipynb` in Colab (GPU)** |
 | 4. Task 2 segmentation | not started |
 | 5. Model operations | not started |
 | 6. Report | not started |
 | 7. Slides | not started |
 | 8. Final check | not started |
 
-**Running:** nothing.
-**Next:** Phase 3 – Task 1 classification. Build splits from `features/index/` first (balanced, fixed-size crops,
-de-duplicated test), then Models A/B/C, smoke-test locally, user runs notebook 02 in Colab.
+**Running:** nothing locally. Waiting for the user's Colab run of notebook 02 (GPU, ~2–3 h, resumable).
+**Next:** when `results/task1/` + executed `02_task1_results.ipynb` come back (~/Downloads): move them into the repo,
+check every metric for leakage / suspicious values, write interpretations, commit Phase 3. Then Phase 4.
+
+## Phase 3 log (2026-11-30)
+**Design (configs/task1.yaml)**
+- Splits (`src/data/splits_task1.py`): CIFAKE official train/test + 10 % val, test rows flagged `dup_in_train`;
+  Unbiased GenImage 70/15/15 group split by pHash per generator and for the real pool; original GenImage SD1.5
+  (bias experiment) train → 90/10, official val → test after removing images < 224 px and pHash overlaps with
+  either bias training set.
+- Pipeline: native-resolution 224 crops (random for train, centre for eval); short side < 224 is up-scaled first
+  (BigGAN 128 px only – caveat for BigGAN numbers). CIFAKE resized 32→224 for A/B; C uses native 32×32.
+- Model A ResNet-50 (timm, ImageNet), AdamW 1e-4, cosine, AMP, class-balanced BCE; Model B CLIP ViT-L/14 (main) and
+  ViT-B/16 + standardised logistic regression, C chosen on val; Model C dual-branch RGB + log-FFT from scratch,
+  plus RGB-only / FFT-only ablations.
+- Runs: A_cifake, A_genimage, A_sd15, A_orig_sd15, C_cifake, C_genimage, C_sd15, C_genimage_rgb, C_genimage_fft;
+  CLIP heads: cifake, genimage, 7 single-generator heads (full cross-generator matrix), 8-class attribution.
+- Robustness: JPEG 100→50, down-scale 0.75/0.5/0.25, blur σ 0.5–3 on the unbiased test set (A, B, C all-generator
+  models). Bias: A_orig_sd15 vs A_sd15 on the original SD1.5 test images, all re-saved as JPEG q100→50.
+- Spec substitution: cross-generator training generator = SD1.5 (no SD v1.4 in either GenImage version).
+**Code**: `src/utils.py`, `src/data/{splits_task1,transforms,datasets}.py`, `src/models/{cls_models,dual_branch}.py`,
+`src/train_cls.py` (resumable per epoch), `src/eval_cls.py`, `src/clip_probe.py`, `src/explain/gradcam.py` (own
+Grad-CAM, tensor hooks), `src/metrics.py`, `src/report_task1.py` (all tables/figures from saved predictions only),
+`tests/test_task1_components.py` (Grad-CAM vs manual formula + channel test, model shapes, pipeline).
+**Smoke test**: every run trained 1 epoch on ≤200 sample images, all eval sets / perturbations, CLIP probe with a
+tiny random CLIP, Grad-CAM, report; notebook 02 executed locally: 0 errors, 10 figures. Resume + skip verified.
 
 ## Phase 2 log (2026-11-30)
 - `src/data/jpeg_quality.py`: own JPEG quality estimator (match file quantization tables to IJG-scaled Annex K
