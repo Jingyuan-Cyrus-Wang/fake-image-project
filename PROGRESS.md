@@ -296,3 +296,31 @@ Long runs save a checkpoint to Drive every epoch so a Colab disconnect can resum
 11. Colab may assign a T4 even when an L4 was intended; notebook 03 now prints GPU memory and warns.
 12. Model C's ONNX export differs from PyTorch by 1.5e-3 (probability) with the trained weights (smoke weights: < 4e-5);
     cause not investigated (likely FFT / log-magnitude numerics). C's ONNX file was overwritten by the fallback.
+
+## Commit hashes before / after the history rewrite (2026-11-30)
+The git history was rewritten once (author e-mail and commit-message trailers only; every file tree is identical).
+Commit hashes printed in older notebook outputs and `results/env/runtime_*.txt` (e.g. "bundle 9c530ed") are the
+old hashes; this table maps them to the commits in the current history.
+
+| old | new | commit |
+|---|---|---|
+| 5a0fab7 | 91b7293 | Phase 1: repo setup, data download pipeline, Colab notebook 00, GPU be |
+| 132a161 | 3738ec8 | Fix make_colab_bundle.sh exit on clean tree |
+| ba9ad03 | 440a14e | Notebook 00: clearer message when the bundle zip is missing |
+| 7f0ce46 | fcef8cf | check_download: match file extensions case-insensitively (.JPEG on Lin |
+| a6ab001 | ebf4558 | Accept Colab secret name Kaggle_API for the Kaggle token |
+| 96886d5 | d33891b | Phase 1 done: Colab download check + L4 benchmark results, compute con |
+| f2126b5 | a85339c | Phase 2: file index (opens every file), JPEG quality estimator + test, |
+| 75152d7 | b09f2a1 | Include tests/ in the Colab bundle |
+| 8a219e1 | ad704df | Phase 2 done: Colab EDA results, executed notebook with interpretation |
+| 9c530ed | 3369947 | Phase 3 code: Task 1 splits, Models A/B/C, training/eval, CLIP probe,  |
+| 311c381 | a2f0b64 | CLIP probe: print extraction / head-fitting progress; read splits CSV  |
+| dbf96cd | a387c3c | Notebook 02: log all output to Drive, report RAM during CLIP extractio |
+| 8670ff5 | 7c09a7e | Phase 4 + 5 code: Task 2 splits, U-Net/SegFormer, SRM layer, Dice+Foca |
+| 1965efb | 3c4cdaf | Phase 3 Colab run: executed notebook 02, first read of results in PROG |
+| ee23454 | 1cb5642 | Phase 3 done: Task 1 results from Colab, interpretations in notebook 0 |
+| d72259b | 3f5b3de | Task 2: micro-batching with gradient accumulation on GPUs < 20 GB (Seg |
+| a0e8084 | 2101f96 | Phase 4 done: Task 2 results (T4), Phase 5 ONNX export results, interp |
+| 277d080 | a2a03bc | Phase 5 local part: ONNX inference module, FastAPI /analyze, Gradio de |
+| bb314db | bd68b32 | Phase 5: real ONNX models checked locally against Colab predictions; f |
+| 568fa43 | c575990 | README: guide for teammates (where code, results, models and data are) |
