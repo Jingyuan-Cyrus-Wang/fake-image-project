@@ -3,6 +3,22 @@
 MSADS Advanced Computer Vision team project. Task 1: real vs AI-generated image classification.
 Task 2: pixel-level forgery localization. Full plan: `docs/PROJECT_SPEC.md`; status: `PROGRESS.md`.
 
+## For teammates: where everything is
+| What | Where |
+|---|---|
+| Status of every phase, decisions, known issues | `PROGRESS.md` (start here) |
+| Plan / rubric mapping | `docs/PROJECT_SPEC.md` |
+| EDA with outputs and interpretations | `notebooks/01_eda.ipynb`, figures in `results/eda/` |
+| Task 1 (real vs AI-generated) results + interpretations | `notebooks/02_task1_results.ipynb`, tables/figures in `results/task1/` |
+| Task 2 (forgery localization) + ONNX export results | `notebooks/03_task2_and_deploy.ipynb`, `results/task2/`, `results/deploy/` |
+| Deployment design, monitoring, update process | `docs/MLOPS.md`; code in `deploy/` |
+| Code / configs | `src/`, `configs/` (all hyper-parameters), tests in `tests/` |
+| Datasets, papers, reused code | `docs/REFERENCES.md` |
+| **Not in git** (too large / dataset licences): model checkpoints, ONNX models, CLIP feature cache, split files, Colab logs | shared Google Drive folder `fake-image-project/` (`checkpoints/`, `features/`, `logs/`) – ask the repo owner for the link |
+| **Not in git**: the datasets | downloaded from Kaggle / Hugging Face by `src/data/download.py` (sources in `docs/REFERENCES.md`) |
+
+Every number in the notebooks and docs comes from a file in `results/`, produced by the code in this repository.
+
 ## Workflow
 Code is written and smoke-tested locally; training runs on Google Colab (GPU).
 
