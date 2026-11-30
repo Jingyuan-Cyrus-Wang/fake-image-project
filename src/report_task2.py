@@ -103,6 +103,28 @@ class Report:
         self.summary["ablation"] = t.round(4).to_dict(orient="records")
         self.bars(runs, "ablation", "U-Net ablations: loss (Dice+Focal vs BCE) and SRM noise-residual input")
 
+    # ------------------------------------------------------------------ manipulation type x shared donor
+    def by_type(self):
+        """CASIA test F1 by manipulation type (from the file name: Tp_S = copy-move, Tp_D = splicing) and by whether
+        the donor image of a splice is in the training split. Separates "copy-move is harder" from "a seen donor
+        makes the pasted region easier" - both lower `mean_f1_no_shared_donor`."""
+        rows = []
+        for run in self.runs():
+            p = self.per_image(run, "casia_test")
+            if p is None:
+                continue
+            p = p[p.label == 1].copy()
+            name = p.path.astype(str).str.split("/").str[-1]
+            p["kind"] = np.where(name.str.startswith("Tp_S_"), "copy-move",
+                                 np.where(name.str.startswith("Tp_D_"), "splicing", "other"))
+            for (kind, shared), d in p.groupby(["kind", "donor_in_train"]):
+                rows.append({"run": run, "kind": kind, "donor_in_train": bool(shared), "n": len(d),
+                             "mean_f1": d.f1.mean(), "mean_iou": d.iou.mean()})
+        t = pd.DataFrame(rows)
+        t.to_csv(os.path.join(self.res, "f1_by_type.csv"), index=False)
+        self.summary["f1_by_type"] = t.round(4).to_dict(orient="records")
+        return t
+
     # ------------------------------------------------------------------ area buckets
     def area_buckets(self):
         buckets = self.cfg["eval"]["area_buckets"]
@@ -217,6 +239,8 @@ def main():
     ap.add_argument("--maps", default="features/task2_preds")
     ap.add_argument("--splits", default="features/splits/task2_splits.csv")
     ap.add_argument("--data-root", default=os.environ.get("DATA_ROOT", "data") + "/raw")
+    ap.add_argument("--no-qualitative", action="store_true",
+                    help="skip the qualitative grid (needs the images and prediction maps, i.e. Colab)")
     args = ap.parse_args()
     matplotlib.use("Agg")
     rep = Report(args.results, args.maps, args.data_root, load_config(args.config))
@@ -227,8 +251,10 @@ def main():
              "Task 2: Model A (U-Net) vs Model B (SegFormer), trained on CASIA only")
     rep.ablation()
     rep.area_buckets()
+    print(rep.by_type().round(4).to_string())
     rep.training_curves()
-    rep.qualitative()
+    if not args.no_qualitative:
+        rep.qualitative()
     with open(os.path.join(args.results, "summary.json"), "w") as f:
         json.dump(rep.summary, f, indent=2, default=float)
     print("saved figures and tables to", args.results)

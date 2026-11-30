@@ -1,0 +1,30 @@
+{
+  "run": "B_segformer",
+  "model": "segformer",
+  "loss": "dice_focal",
+  "srm": false,
+  "epochs": 20,
+  "model_cfg": {
+    "arch": "segformer",
+    "encoder": "nvidia/mit-b2",
+    "pretrained": true,
+    "lr": 6e-05,
+    "weight_decay": 0.01,
+    "batch": 16,
+    "micro_batch_small_gpu": 8,
+    "small_gpu_gb": 20
+  },
+  "img_size": 512,
+  "n_train": 5447,
+  "n_val": 1117,
+  "n_train_tampered": 3631,
+  "micro_batch": 8,
+  "grad_accum_steps": 2,
+  "best_epoch": 19,
+  "best_val_f1": 0.7371571103455085,
+  "train_minutes_this_session": 111.1,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "smoke": false,
+  "params_M": 27.35
+}

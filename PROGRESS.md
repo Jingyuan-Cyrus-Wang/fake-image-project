@@ -1,6 +1,6 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 3 done; Phase 4 + 5 running in Colab, notebook 03)_
+_Last updated: 2026-11-30 (Phase 4 done; Phase 5 Colab part done, local part next)_
 
 ## Status
 | Phase | State |
@@ -9,17 +9,35 @@ _Last updated: 2026-11-30 (Phase 3 done; Phase 4 + 5 running in Colab, notebook 
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
 | 3. Task 1 classification | ✅ done (Colab run 2026-11-30, L4, bundle 9c530ed); results in `results/task1/`, interpretations in notebook 02 |
-| 4. Task 2 segmentation | 🔄 code done + smoke-tested; **user runs `notebooks/03_task2_and_deploy.ipynb` in Colab** |
-| 5. Model operations | 🔄 ONNX export / parity / latency in notebook 03 (Colab); FastAPI, Gradio, Docker, MLOPS.md still to do (local) |
+| 4. Task 2 segmentation | ✅ done (Colab run 2026-11-30, **T4**, bundles 8670ff5 + d72259b); `results/task2/`, interpretations in notebook 03 |
+| 5. Model operations | 🔄 ONNX export / parity / latency done (`results/deploy/export_summary.json`); FastAPI, Gradio, Docker, MLOPS.md still to do (local) |
 | 6. Report | not started |
 | 7. Slides | not started |
 | 8. Final check | not started |
 
-**Running:** notebook 03 (Phase 4 + 5 Colab part) on the user's Colab.
-**Next:** when notebook 03 finishes: user downloads `results/` (task2 + deploy) → move into repo, check metrics,
-write interpretations, commit Phase 4. Meanwhile (local): Phase 5 FastAPI / Gradio / Docker / MLOPS.md.
-Note: Task 1 champion by the pre-fixed rule (best unb_test AUC) will be **C_genimage** (AUC 0.9999), although C is
-the least robust model (robustness section) – say so in the report.
+**Running:** nothing.
+**Next:** Phase 5 local part: `deploy/app.py` (FastAPI `/analyze`), `deploy/demo_gradio.py`, `deploy/Dockerfile`,
+`docs/MLOPS.md`. Needs the ONNX files from Drive (`checkpoints/onnx/task1.onnx` 1.2 GB + `task2.onnx` 110 MB + their
+`.json`) for a real local demo. Then move the Colab workflow from the zip bundle to GitHub (user is creating the repo),
+optional notebook 04 (Task 1 models on real photos from other sources, export all candidates), report, slides.
+
+## Phase 4 + 5 (Colab part) results (2026-11-30)
+- Runtime was a **Tesla T4** (15 GB), not an L4: the first attempt crashed with CUDA OOM at SegFormer step 0 (A_unet had
+  finished). Fix d72259b: on GPUs < 20 GB SegFormer trains 2 × 8 images with gradient accumulation (same optimiser
+  batch 16; decode-head BatchNorm sees 8). Recorded in run_info.json (`micro_batch`, `grad_accum_steps`).
+- CASIA test F1 / IoU / pooled pixel-AUC / image-AUC: A_unet 0.552 / 0.504 / 0.935 / 0.959; **B_segformer 0.693 /
+  0.637 / 0.965 / 0.954** (champion). Without shared donors: 0.488 / 0.643 – `f1_by_type.csv` (added to
+  `src/report_task2.py`) shows this is mostly copy-move being harder (A 0.455, B 0.616); within splices a donor seen
+  in training adds ≈ +0.09–0.11 F1.
+- CocoGlide (no fine-tuning): F1 0.055 (A) / 0.155 (B), image-AUC ≈ 0.5 → splicing training does not transfer to
+  diffusion inpainting. SRM ablation: worse on CASIA (0.413) but best U-Net on CocoGlide (0.191). BCE ≈ Dice+Focal
+  (0.561 vs 0.552), also on small regions → expected loss benefit not observed.
+- All U-Net runs had their best epoch = last epoch (25) → probably under-trained (T4 time); SegFormer plateaued.
+- Phase 5: Task 1 rule champion C_genimage **failed ONNX parity** (1.48e-3 > tol 1e-3, dynamo exporter, FFT branch) →
+  fallback B_l14_genimage deployed (parity 3.6e-7; head refit = Phase 3 preds to 1.5e-14). Task 2: B_segformer
+  (parity 5.1e-6). ORT CPU 1 thread: CLIP-L/14 1.93 s, 1,226 MB; SegFormer 1.66 s, 110 MB; C 0.10 s, 10 MB.
+- Local check: `src.report_task2` re-run on the saved predictions reproduces metrics_main / ablation / area_buckets
+  (max diff 1e-16); the qualitative grid needs the images (Colab only, `--no-qualitative` locally).
 
 ## Phase 4 + 5 (Colab part) log (2026-11-29)
 User asked for Phases 4 and 5 in one notebook so it can run overnight → `notebooks/03_task2_and_deploy.ipynb`.
@@ -251,3 +269,6 @@ Long runs save a checkpoint to Drive every epoch so a Colab disconnect can resum
     found; the likely cause is a shortcut tied to the single real-image pipeline of Unbiased GenImage (see
     Phase 3 log). Discuss in the report as a limitation; CIFAKE and the bias experiment give lower, more
     informative numbers.
+11. Colab may assign a T4 even when an L4 was intended; notebook 03 now prints GPU memory and warns.
+12. Model C's ONNX export differs from PyTorch by 1.5e-3 (probability) with the trained weights (smoke weights: < 4e-5);
+    cause not investigated (likely FFT / log-magnitude numerics). C's ONNX file was overwritten by the fallback.

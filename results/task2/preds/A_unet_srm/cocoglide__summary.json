@@ -1,0 +1,13 @@
+{
+  "n_tampered": 512,
+  "n_authentic": 512,
+  "mean_f1": 0.1909838985725844,
+  "mean_iou": 0.1288670090795206,
+  "pixel_auc_pooled": 0.5935540650302991,
+  "mean_pixel_auc_per_image": 0.6589434419985105,
+  "image_auc": 0.4791603088378906,
+  "threshold": 0.5,
+  "run": "A_unet_srm",
+  "eval_set": "cocoglide",
+  "smoke": false
+}

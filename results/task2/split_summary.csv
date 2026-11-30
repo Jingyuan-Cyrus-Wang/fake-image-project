@@ -1,0 +1,6 @@
+dataset,split,authentic_or_real,tampered_or_fake
+casia,excluded_near_full_mask,0,4
+casia,test,1147,743
+casia,train,5196,3631
+casia,val,1148,745
+cocoglide,cross_test,512,512

@@ -1,0 +1,26 @@
+{
+  "run": "A_unet",
+  "model": "unet",
+  "loss": "dice_focal",
+  "srm": false,
+  "epochs": 25,
+  "model_cfg": {
+    "arch": "unet",
+    "encoder": "resnet34",
+    "pretrained": true,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "batch": 16
+  },
+  "img_size": 512,
+  "n_train": 5447,
+  "n_val": 1117,
+  "n_train_tampered": 3631,
+  "best_epoch": 24,
+  "best_val_f1": 0.6248426627272372,
+  "train_minutes_this_session": 78.4,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "smoke": false,
+  "params_M": 24.44
+}

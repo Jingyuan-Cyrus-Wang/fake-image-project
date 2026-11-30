@@ -1,0 +1,13 @@
+{
+  "n_tampered": 743,
+  "n_authentic": 1147,
+  "mean_f1": 0.5518140611020708,
+  "mean_iou": 0.5041157174337464,
+  "pixel_auc_pooled": 0.9350953729677441,
+  "mean_pixel_auc_per_image": 0.8979905815230688,
+  "image_auc": 0.9587026135239568,
+  "threshold": 0.5,
+  "run": "A_unet",
+  "eval_set": "casia_test",
+  "smoke": false
+}

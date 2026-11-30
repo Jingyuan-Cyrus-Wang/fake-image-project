@@ -1,0 +1,76 @@
+{
+  "smoke": false,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "task1_rule": "max ROC-AUC on unb_test among A_genimage, B_l14_genimage, C_genimage",
+  "task2_rule": "max mean pixel-F1 on casia_test among A_unet, B_segformer",
+  "task1_scores": {
+    "A_genimage": 0.998375939849624,
+    "B_l14_genimage": 0.9989517271439468,
+    "C_genimage": 0.9998696741854636
+  },
+  "task2_scores": {
+    "A_unet": 0.5518140611020708,
+    "B_segformer": 0.6928784951645182
+  },
+  "task1": {
+    "deployed": "B_l14_genimage",
+    "attempts": [
+      {
+        "run": "C_genimage",
+        "selection_score": 0.9998696741854636,
+        "exporter": "dynamo",
+        "best_epoch": 19,
+        "parity_max_abs_diff": 0.0014756470918655396,
+        "parity_images": 8,
+        "onnxruntime_cpu_ms": 100.36,
+        "pytorch_cpu_ms": 168.33,
+        "pytorch_gpu_fp32_ms": 5.16,
+        "pytorch_gpu_fp16_ms": 4.58,
+        "onnx_size_MB": 10.0,
+        "onnxruntime": "1.32.0",
+        "cpu_threads": 1,
+        "parity_ok": false
+      },
+      {
+        "run": "B_l14_genimage",
+        "selection_score": 0.9989517271439468,
+        "exporter": "torchscript",
+        "C": 0.1,
+        "refit_max_abs_diff_vs_phase3_preds": 1.5210055437364645e-14,
+        "parity_max_abs_diff": 3.5762786865234375e-07,
+        "parity_images": 8,
+        "onnxruntime_cpu_ms": 1931.61,
+        "pytorch_cpu_ms": 1796.24,
+        "pytorch_gpu_fp32_ms": 64.51,
+        "pytorch_gpu_fp16_ms": 21.83,
+        "onnx_size_MB": 1226.0,
+        "onnxruntime": "1.32.0",
+        "cpu_threads": 1,
+        "parity_ok": true
+      }
+    ]
+  },
+  "task2": {
+    "deployed": "B_segformer",
+    "attempts": [
+      {
+        "run": "B_segformer",
+        "selection_score": 0.6928784951645182,
+        "exporter": "torchscript",
+        "best_epoch": 19,
+        "parity_max_abs_diff": 5.066394805908203e-06,
+        "parity_images": 8,
+        "onnxruntime_cpu_ms": 1658.12,
+        "pytorch_cpu_ms": 2502.66,
+        "pytorch_gpu_fp32_ms": 54.46,
+        "pytorch_gpu_fp16_ms": 43.75,
+        "onnx_size_MB": 109.7,
+        "onnxruntime": "1.32.0",
+        "cpu_threads": 1,
+        "parity_ok": true
+      }
+    ]
+  }
+}

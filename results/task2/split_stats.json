@@ -1,0 +1,14 @@
+{
+  "casia_rows": 12614,
+  "tampered": 5123,
+  "host_found_by_size": 5070,
+  "groups": 7228,
+  "largest_group": 169,
+  "excluded_near_full_mask": [
+    "Tp_D_NNN_L_N_ani00010_nat00099_10217",
+    "Tp_D_NNN_L_O_ani00001_nat00037_00121",
+    "Tp_D_CRN_L_N_art00028_xxx00002_11282",
+    "Tp_D_NNN_L_N_ani00010_nat00095_10218"
+  ],
+  "donor_in_train_test": 156
+}
