@@ -9,8 +9,8 @@ _Last updated: 2026-11-30 (Phase 3: code done, waiting for Colab run of notebook
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
 | 3. Task 1 classification | 🔄 code done + smoke-tested; **user runs `notebooks/02_task1_results.ipynb` in Colab (GPU)** |
-| 4. Task 2 segmentation | not started |
-| 5. Model operations | not started |
+| 4. Task 2 segmentation | 🔄 code done + smoke-tested; **user runs `notebooks/03_task2_and_deploy.ipynb` in Colab** |
+| 5. Model operations | 🔄 ONNX export / parity / latency in notebook 03 (Colab); FastAPI, Gradio, Docker, MLOPS.md still to do (local) |
 | 6. Report | not started |
 | 7. Slides | not started |
 | 8. Final check | not started |
@@ -18,6 +18,30 @@ _Last updated: 2026-11-30 (Phase 3: code done, waiting for Colab run of notebook
 **Running:** nothing locally. Waiting for the user's Colab run of notebook 02 (GPU, ~2–3 h, resumable).
 **Next:** when `results/task1/` + executed `02_task1_results.ipynb` come back (~/Downloads): move them into the repo,
 check every metric for leakage / suspicious values, write interpretations, commit Phase 3. Then Phase 4.
+
+## Phase 4 + 5 (Colab part) log (2026-11-29)
+User asked for Phases 4 and 5 in one notebook so it can run overnight → `notebooks/03_task2_and_deploy.ipynb`.
+**Design (configs/task2.yaml)**
+- Splits (`src/data/splits_task2.py`): linking tampered images to BOTH CASIA sources chains 59 % of tampered images
+  into one connected group (checked on the full file list), so a pure source split is impossible. Instead: group =
+  tampered image + its host image (source with the same size) + identical pHash (union-find), 70/15/15 group split;
+  val/test images whose donor image is in train are flagged `donor_in_train` and F1 is also reported without them.
+  Masks > 90 % of the image (4) excluded. CocoGlide = cross-dataset test only.
+- Masks: resized to image size if mismatched (nearest), binarised at 127; authentic = all-zero mask.
+- Training: 512×512 resize, h-flip; tampered + 0.5× as many authentic images; AdamW + warm-up/cosine, AMP,
+  per-epoch resume, best epoch by val pixel-F1. Runs: A_unet (U-Net R34, Dice+Focal, 25 ep), B_segformer
+  (SegFormer-B2, Dice+Focal, 20 ep), A_unet_bce (loss ablation), A_unet_srm (SRM ablation).
+- Evaluation at original resolution: per-image F1 / IoU (thr 0.5), exact pixel-AUC per image, pooled pixel-AUC
+  (histogram, 10k bins), image-AUC (max of map, authentic as negatives); area buckets <2 %, 2–10 %, >10 %.
+- Own code: `src/metrics.py` pixel metrics (tests vs sklearn), `src/losses.py` Dice+Focal, `src/models/srm.py`.
+- Phase 5 (`deploy/export_onnx.py`): champion rule fixed in advance (Task 1: best unb_test AUC of A/B_l14/C
+  all-generator models; Task 2: best CASIA test F1 of A_unet/B_segformer); ONNX export (TorchScript exporter,
+  dynamo fallback – needed for the FFT branch of Model C), parity vs PyTorch on 8 images (tol 1e-3), latency
+  (ORT CPU, PyTorch CPU / GPU fp32 / fp16), size. CLIP head refitted from cached features and folded into a Linear;
+  refit checked against the Phase 3 predictions.
+**Smoke test**: notebook 03 executed locally: 0 errors, 17 unit tests pass, all 4 runs trained/evaluated, report
+figures, ONNX export of both champions; separately all 5 candidates (A, B-CLIP, C, U-Net, SegFormer) exported with
+parity diff < 4e-5. Pretrained `nvidia/mit-b2` + `resnet34` load checked (only the decoder is newly initialised).
 
 ## Phase 3 log (2026-11-30)
 **Design (configs/task1.yaml)**

@@ -1,0 +1,50 @@
+# Task 2 – pixel-level forgery localization. Everything Phase 4 runs is defined here.
+# Compute choices follow configs/compute.yaml (Colab Pro, NVIDIA L4: U-Net R34 512px bs16 ~60 img/s,
+# SegFormer-B2 512px bs16 ~31 img/s). EDA findings that shaped this file (results/eda/interpretations.md):
+#  * CASIA re-uses source images heavily (1,964 sources for 5,123 tampered, up to 44 uses). Linking tampered images
+#    to BOTH their sources chains 59 % of all tampered images into one connected group, so a clean group split by
+#    "all sources" is impossible. We group each tampered image with its HOST image (the source whose size equals the
+#    tampered image's size; the donor only contributes the pasted region) plus identical pHashes, and flag test
+#    images whose donor is in the training split (`donor_in_train`) so results can also be reported without them.
+#  * median tampered area 3.1 % (61.5 % of masks < 5 %) -> Dice + Focal loss (vs plain BCE as ablation).
+#  * 17 masks differ in size from their image -> resized (nearest); 12 non-binary -> thresholded at 127;
+#    4 near-full masks (> 90 % of the image, look inverted) -> excluded and listed in results/task2/.
+#  * CocoGlide (256 px, median tampered area 16 %) is only used as a cross-dataset test, never for training.
+seed: 42
+img_size: 512                # images and masks resized to img_size x img_size for the network
+num_workers: auto
+
+splits:
+  fractions: {train: 0.70, val: 0.15, test: 0.15}
+  authentic_train_ratio: 0.5   # authentic (all-zero mask) images per tampered image in each training epoch
+  exclude_mask_area_above: 0.90
+
+models:
+  unet:      {arch: unet, encoder: resnet34, pretrained: true, lr: 3.0e-4, weight_decay: 1.0e-4, batch: 16}
+  segformer: {arch: segformer, encoder: nvidia/mit-b2, pretrained: true, lr: 6.0e-5, weight_decay: 1.0e-2, batch: 16}
+
+loss:
+  focal_gamma: 2.0
+  dice_weight: 1.0
+  focal_weight: 1.0
+
+# One training run per entry. A = U-Net (champion candidate), B = SegFormer-B2 (challenger).
+runs:
+  A_unet:      {model: unet,      loss: dice_focal, srm: false, epochs: 25}
+  B_segformer: {model: segformer, loss: dice_focal, srm: false, epochs: 20}
+  A_unet_bce:  {model: unet,      loss: bce,        srm: false, epochs: 25}   # loss ablation
+  A_unet_srm:  {model: unet,      loss: dice_focal, srm: true,  epochs: 25}   # SRM noise-residual input ablation
+
+eval:
+  sets: [casia_test, cocoglide]
+  threshold: 0.5
+  area_buckets: {small: [0.0, 0.02], medium: [0.02, 0.10], large: [0.10, 1.01]}   # fraction of tampered pixels
+  qualitative_per_case: 2
+
+# Local smoke test (CLAUDE.md rule 4): tiny images, 1 epoch, random weights, tiny SegFormer.
+smoke:
+  img_size: 64
+  epochs: 1
+  max_train: 40
+  batch: 4
+  pretrained: false

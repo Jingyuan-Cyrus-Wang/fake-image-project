@@ -22,6 +22,13 @@
 - Zhu et al. *GenImage: A Million-Scale Benchmark for Detecting AI-Generated Image*, NeurIPS 2023.
 - Bird & Lotfi. *CIFAKE: Image Classification and Explainable Identification of AI-Generated Synthetic Images*, IEEE Access 2024.
 - Guillaro et al. *TruFor: Leveraging All-Round Clues for Trustworthy Image Forgery Detection and Localization*, CVPR 2023.
+- Ronneberger, Fischer, Brox. *U-Net: Convolutional Networks for Biomedical Image Segmentation*, MICCAI 2015 – Task 2 Model A.
+- Xie et al. *SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers*, NeurIPS 2021 – Task 2 Model B.
+- Fridrich & Kodovsky. *Rich Models for Steganalysis of Digital Images*, IEEE TIFS 2012 – the three SRM kernels in `src/models/srm.py`.
+- Zhou, Han, Morariu, Davis. *Learning Rich Features for Image Manipulation Detection* (RGB-N), CVPR 2018 – SRM noise stream for manipulation detection.
+- Lin, Goyal, Girshick, He, Dollar. *Focal Loss for Dense Object Detection*, ICCV 2017 – focal term of `src/losses.py`.
+- Milletari, Navab, Ahmadi. *V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation*, 3DV 2016 – soft Dice term of `src/losses.py`.
+- Mann & Whitney. *On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other*, Ann. Math. Stat. 1947 – rank formulation of our pixel-AUC (`src/metrics.py`).
 
 ## Standards
 - ITU-T T.81 / ISO 10918-1 (JPEG), Annex K standard quantization tables, and the IJG libjpeg quality scaling formula –
@@ -37,4 +44,6 @@
 | ImageHash (pHash) | https://github.com/JohannesBuchner/imagehash | duplicate detection (`src/data/build_index.py`) |
 | Pretrained weights: `timm/resnet50.a1_in1k` (timm default), `openai/clip-vit-large-patch14`, `openai/clip-vit-base-patch16` | https://huggingface.co | Task 1 Models A and B |
 | remotezip | https://github.com/gtsystem/python-remotezip | partial zip reads (`src/data/kaggle_remote.py`) |
+| Pretrained weights: `nvidia/mit-b2` (SegFormer encoder), `smp-hub/resnet34.imagenet` (U-Net encoder) | https://huggingface.co | Task 2 Models A and B |
+| ONNX, onnxruntime, onnxscript | https://onnx.ai, https://onnxruntime.ai | Phase 5 export and parity check (`deploy/export_onnx.py`) |
 | kaggle CLI / kagglesdk | https://github.com/Kaggle/kaggle-api | downloads |
