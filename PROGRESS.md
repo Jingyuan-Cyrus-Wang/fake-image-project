@@ -1,6 +1,6 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 3: code done, waiting for Colab run of notebook 02)_
+_Last updated: 2026-11-30 (Phase 3: Colab run finished; waiting for `results/task1/` download)_
 
 ## Status
 | Phase | State |
@@ -8,16 +8,16 @@ _Last updated: 2026-11-30 (Phase 3: code done, waiting for Colab run of notebook
 | 0. Hardware check + plan | ✅ done |
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
-| 3. Task 1 classification | 🔄 code done + smoke-tested; **user runs `notebooks/02_task1_results.ipynb` in Colab (GPU)** |
+| 3. Task 1 classification | 🔄 Colab run done (2026-11-30, L4, bundle 9c530ed, 0 errors); executed notebook in repo; **waiting for `results/task1/` from Drive** → interpretations |
 | 4. Task 2 segmentation | 🔄 code done + smoke-tested; **user runs `notebooks/03_task2_and_deploy.ipynb` in Colab** |
 | 5. Model operations | 🔄 ONNX export / parity / latency in notebook 03 (Colab); FastAPI, Gradio, Docker, MLOPS.md still to do (local) |
 | 6. Report | not started |
 | 7. Slides | not started |
 | 8. Final check | not started |
 
-**Running:** nothing locally. Waiting for the user's Colab run of notebook 02 (GPU, ~2–3 h, resumable).
-**Next:** when `results/task1/` + executed `02_task1_results.ipynb` come back (~/Downloads): move them into the repo,
-check every metric for leakage / suspicious values, write interpretations, commit Phase 3. Then Phase 4.
+**Running:** notebook 03 (Phase 4 + 5 Colab part) on the user's Colab.
+**Next:** user downloads `results/task1/` from Drive → move into repo, write the interpretation cells of notebook
+02 from those files, commit Phase 3. After notebook 03: same for `results/task2/` + `results/deploy/`.
 
 ## Phase 4 + 5 (Colab part) log (2026-11-29)
 User asked for Phases 4 and 5 in one notebook so it can run overnight → `notebooks/03_task2_and_deploy.ipynb`.
@@ -63,6 +63,21 @@ parity diff < 4e-5. Pretrained `nvidia/mit-b2` + `resnet34` load checked (only t
 `src/train_cls.py` (resumable per epoch), `src/eval_cls.py`, `src/clip_probe.py`, `src/explain/gradcam.py` (own
 Grad-CAM, tensor hooks), `src/metrics.py`, `src/report_task1.py` (all tables/figures from saved predictions only),
 `tests/test_task1_components.py` (Grad-CAM vs manual formula + channel test, model shapes, pipeline).
+**Colab run (2026-11-30)**: completed, 0 errors (the first attempt had disconnected, known issue 9; the
+re-run resumed from the cached steps). Executed notebook: `notebooks/02_task1_results.ipynb` (run with bundle 9c530ed,
+i.e. without the Drive-logging change of dbf96cd, which only affects logging).
+**First read of the numbers (from the notebook outputs; files still to be copied into `results/task1/`):**
+- Unbiased GenImage is near the ceiling for every model (test AUC 0.998–1.000) and so is the cross-generator
+  matrix (train on one generator, AUC ≥ 0.92 on every other one; most cells 0.99–1.00). Checked for leakage: the
+  split is a pHash-group split and the shared real pool is split once, so no image is in both train and test.
+  More likely cause: all real images come from ONE pipeline (ImageNet JPEG → size filter → JPEG q96), so a
+  model can learn "what this real pool looks like" and call everything else fake – that transfers across
+  generators for free. Evidence in our own results: A_sd15 (trained on unbiased SD1.5) tested on the original
+  SD1.5 images (other real pipeline) drops to balanced accuracy 0.82, and after re-saving those as JPEG (any
+  quality) its real-image accuracy falls to 0.38–0.66 while fakes stay ~0.99. Report must present the GenImage
+  numbers as an upper bound for this dataset, not as real-world performance (→ known issue 10).
+- Robustness: blur σ ≥ 1 and 0.25× down-scaling push all models close to chance; JPEG re-compression hurts C most.
+- Original-GenImage bias confirmed: A_orig_sd15 detects 98.8 % of PNG fakes but only 28 % once they are saved as JPEG q50.
 **Smoke test**: every run trained 1 epoch on ≤200 sample images, all eval sets / perturbations, CLIP probe with a
 tiny random CLIP, Grad-CAM, report; notebook 02 executed locally: 0 errors, 10 figures. Resume + skip verified.
 
@@ -224,3 +239,7 @@ Long runs save a checkpoint to Drive every epoch so a Colab disconnect can resum
    (runtime lost, no traceback; cause unknown – disconnect or out-of-RAM). Since then the notebook writes all
    output to `logs/nb02_<time>.log` on Drive, CLIP extraction prints progress + system RAM, and the bootstrap
    records CPU/RAM/disk in `results/env/runtime_02.txt`. Everything already finished is cached, so re-running resumes.
+10. Task 1 GenImage metrics are near the ceiling (AUC ≈ 0.999, cross-generator ≈ 0.99). No train/test overlap was
+    found; the likely cause is a shortcut tied to the single real-image pipeline of Unbiased GenImage (see
+    Phase 3 log). Discuss in the report as a limitation; CIFAKE and the bias experiment give lower, more
+    informative numbers.
