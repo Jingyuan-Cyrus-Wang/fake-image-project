@@ -45,6 +45,16 @@ def load_backbone(model_id, device):
     return model.eval().to(device)
 
 
+def ram_status():
+    """System RAM in use, to diagnose out-of-memory crashes on Colab."""
+    try:
+        import psutil
+        m = psutil.virtual_memory()
+        return f"RAM {m.used / 1e9:.1f}/{m.total / 1e9:.1f} GB"
+    except ImportError:
+        return "RAM n/a"
+
+
 @torch.no_grad()
 def extract(model, df, root, size, batch, workers, device, variant="none", label=""):
     loader = make_loader(df, root, False, size, batch, workers, norm="clip", variant=variant)
@@ -57,8 +67,8 @@ def extract(model, df, root, size, batch, workers, device, variant="none", label
         done += len(x)
         if i % every == 0 or i == len(loader):  # ~10 progress lines per feature set
             rate = done / (time.time() - t0)
-            print(f"    {done}/{len(df)} images, {rate:.0f} img/s, ~{(len(df) - done) / rate / 60:.1f} min left",
-                  flush=True)
+            print(f"    {done}/{len(df)} images, {rate:.0f} img/s, ~{(len(df) - done) / rate / 60:.1f} min left"
+                  f" | {ram_status()}", flush=True)
     return torch.cat(feats).numpy().astype(np.float16)
 
 

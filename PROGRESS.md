@@ -196,3 +196,7 @@ Long runs save a checkpoint to Drive every epoch so a Colab disconnect can resum
 8. File extensions are mixed case (GenImage real images end in `.JPEG`). Colab/Linux globbing is case-sensitive,
    macOS is not → **all loaders must match extensions case-insensitively** (bug found and fixed in
    `check_download.py` after the first Colab run; the download itself was complete).
+9. First Colab run of notebook 02 (2026-11-29) stopped silently during CLIP ViT-L/14 feature extraction
+   (runtime lost, no traceback; cause unknown – disconnect or out-of-RAM). Since then the notebook writes all
+   output to `logs/nb02_<time>.log` on Drive, CLIP extraction prints progress + system RAM, and the bootstrap
+   records CPU/RAM/disk in `results/env/runtime_02.txt`. Everything already finished is cached, so re-running resumes.

@@ -16,5 +16,5 @@ for d in results checkpoints logs features; do
 done
 mkdir -p results/env
 pip freeze > "results/env/pip_freeze_${TAG}.txt"
-{ cat VERSION; date -u; nvidia-smi || echo "no GPU"; } > "results/env/runtime_${TAG}.txt" 2>&1
+{ cat VERSION; date -u; echo "CPUs: $(nproc)"; free -h; df -h /content; nvidia-smi || echo "no GPU"; } > "results/env/runtime_${TAG}.txt" 2>&1
 echo "bootstrap done: $(head -1 VERSION)"
