@@ -21,7 +21,11 @@ splits:
 
 models:
   unet:      {arch: unet, encoder: resnet34, pretrained: true, lr: 3.0e-4, weight_decay: 1.0e-4, batch: 16}
-  segformer: {arch: segformer, encoder: nvidia/mit-b2, pretrained: true, lr: 6.0e-5, weight_decay: 1.0e-2, batch: 16}
+  segformer: {arch: segformer, encoder: nvidia/mit-b2, pretrained: true, lr: 6.0e-5, weight_decay: 1.0e-2, batch: 16,
+              micro_batch_small_gpu: 8, small_gpu_gb: 20}
+# micro_batch_small_gpu: SegFormer-B2 at 512 px x 16 needs ~15 GB (L4 benchmark) and ran out of memory on a 15 GB T4
+# (Colab run 2026-11-30). On GPUs < small_gpu_gb it runs 2 x 8 images with gradient accumulation (same optimiser
+# batch; BatchNorm in the decode head then sees 8 images). U-Net R34 x 16 fitted on the T4, so it is unchanged.
 
 loss:
   focal_gamma: 2.0

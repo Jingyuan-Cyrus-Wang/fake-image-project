@@ -13,6 +13,8 @@ import math
 import os
 import time
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")  # less fragmentation; set before CUDA init
+
 import numpy as np
 import pandas as pd
 import torch
@@ -30,6 +32,21 @@ def seg_config(path, smoke):
     if smoke:
         cfg["img_size"] = cfg["smoke"]["img_size"]
     return cfg
+
+
+def micro_batch(mcfg, device):
+    """Images per forward pass. On a GPU smaller than `small_gpu_gb` (e.g. a 15 GB T4 instead of the 22.5 GB L4) the
+    model config may ask for a smaller `micro_batch_small_gpu`; training then accumulates gradients over
+    batch / micro_batch steps, so the optimiser still sees the configured batch. SEG_MICRO_BATCH overrides (tests)."""
+    b = mcfg["batch"]
+    if mcfg.get("micro_batch_small_gpu") and device.type == "cuda":
+        gb = torch.cuda.get_device_properties(0).total_memory / 2**30
+        if gb < mcfg.get("small_gpu_gb", 20):
+            b = mcfg["micro_batch_small_gpu"]
+    b = int(os.environ.get("SEG_MICRO_BATCH", b))
+    if mcfg["batch"] % b:
+        raise ValueError(f"batch {mcfg['batch']} is not a multiple of micro-batch {b}")
+    return b
 
 
 def smoke_rows(df, n, seed):
@@ -86,15 +103,20 @@ def main():
     va = training_rows(splits, "val", ratio, cfg["seed"])
     if args.smoke:
         tr, va = smoke_rows(tr, cfg["smoke"]["max_train"], cfg["seed"]), smoke_rows(va, 16, cfg["seed"])
-    print(f"{args.run}: train {len(tr)} (tampered {int(tr.label.sum())}), val {len(va)} | {size}px | {device}",
-          flush=True)
-    train_loader = make_seg_loader(tr, args.data_root, size, mcfg["batch"], workers, train=True)
-    val_loader = make_seg_loader(va, args.data_root, size, mcfg["batch"], workers, train=False)
+    mb = micro_batch(mcfg, device)
+    accum = mcfg["batch"] // mb
+    gpu = (f"{torch.cuda.get_device_name(0)} {torch.cuda.get_device_properties(0).total_memory / 2**30:.1f} GiB"
+           if device.type == "cuda" else str(device))
+    print(f"{args.run}: train {len(tr)} (tampered {int(tr.label.sum())}), val {len(va)} | {size}px | {gpu} | "
+          f"batch {mcfg['batch']} = {accum} x {mb}", flush=True)
+    train_loader = make_seg_loader(tr, args.data_root, size, mb, workers, train=True)
+    val_loader = make_seg_loader(va, args.data_root, size, mb, workers, train=False)
 
     model = build_segmenter(mcfg, srm=run["srm"]).to(device)
     crit = build_loss(run["loss"], cfg["loss"])
     opt = torch.optim.AdamW(model.parameters(), lr=mcfg["lr"], weight_decay=mcfg["weight_decay"])
-    total_steps = run["epochs"] * len(train_loader)
+    steps_per_epoch = math.ceil(len(train_loader) / accum)  # optimiser steps
+    total_steps = run["epochs"] * steps_per_epoch
     warmup = max(1, int(0.05 * total_steps))
     sched = torch.optim.lr_scheduler.LambdaLR(  # linear warm-up, then cosine decay
         opt, lambda s: (s + 1) / warmup if s < warmup else 0.5 * (1 + math.cos(math.pi * (s - warmup) / max(1, total_steps - warmup))))
@@ -113,19 +135,23 @@ def main():
     for epoch in range(start_epoch, run["epochs"]):
         model.train()
         t0, losses = time.time(), []
-        for step, (x, y, _) in enumerate(train_loader):
+        opt.zero_grad(set_to_none=True)
+        for i, (x, y, _) in enumerate(train_loader):
             x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
             with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=amp):
                 logits = model(x)
             loss = crit(logits.float(), y)
-            opt.zero_grad(set_to_none=True)
-            scaler.scale(loss).backward()
-            scaler.step(opt)
-            scaler.update()
-            sched.step()
+            scaler.scale(loss / accum).backward()  # gradients add up over `accum` micro-batches
             losses.append(loss.item())
-            if step % 100 == 0:
-                print(f"  epoch {epoch} step {step}/{len(train_loader)} loss {np.mean(losses[-100:]):.4f}", flush=True)
+            if (i + 1) % accum == 0 or i + 1 == len(train_loader):
+                scaler.step(opt)
+                scaler.update()
+                sched.step()
+                opt.zero_grad(set_to_none=True)
+                step = i // accum
+                if step % 100 == 0:
+                    print(f"  epoch {epoch} step {step}/{steps_per_epoch} loss {np.mean(losses[-100 * accum:]):.4f}",
+                          flush=True)
         val_loss, val_f1 = validate(model, val_loader, device, amp, crit)
         row = {"epoch": epoch, "train_loss": float(np.mean(losses)), "val_loss": val_loss, "val_f1": val_f1,
                "lr": sched.get_last_lr()[0], "epoch_seconds": round(time.time() - t0, 1)}
@@ -141,7 +167,7 @@ def main():
 
     best = torch.load(os.path.join(ckpt_dir, "best.pt"), map_location="cpu", weights_only=False)
     info = {"run": args.run, **run, "model_cfg": mcfg, "img_size": size, "n_train": len(tr), "n_val": len(va),
-            "n_train_tampered": int(tr.label.sum()), "best_epoch": best["epoch"], "best_val_f1": best["val_f1"],
+            "n_train_tampered": int(tr.label.sum()), "micro_batch": mb, "grad_accum_steps": accum, "best_epoch": best["epoch"], "best_val_f1": best["val_f1"],
             "train_minutes_this_session": round((time.time() - t_start) / 60, 1), "device": str(device),
             "gpu": torch.cuda.get_device_name(0) if device.type == "cuda" else None, "smoke": args.smoke,
             "params_M": round(sum(p.numel() for p in model.parameters()) / 1e6, 2)}

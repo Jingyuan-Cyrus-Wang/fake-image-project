@@ -24,6 +24,7 @@ import torch.nn.functional as F
 from PIL import Image
 
 from src.data.seg_dataset import load_mask, make_seg_loader
+from src.train_seg import micro_batch
 from src.data.splits_task2 import seg_set
 from src.metrics import HistogramAUC, pixel_auc, pixel_f1, pixel_iou
 from src.models.seg_models import build_segmenter
@@ -103,7 +104,7 @@ def main():
         df = seg_set(splits, name)
         if args.smoke:
             df = smoke_rows(df, 16, cfg["seed"])
-        res, summary = evaluate(model, df, args.data_root, cfg["img_size"], cfg["models"][cfg["runs"][args.run]["model"]]["batch"],
+        res, summary = evaluate(model, df, args.data_root, cfg["img_size"], micro_batch(cfg["models"][cfg["runs"][args.run]["model"]], device),
                                 workers, device, cfg["eval"]["threshold"], os.path.join(args.maps, args.run, name))
         res.to_csv(os.path.join(out_dir, f"{name}.csv"), index=False)
         summary.update(run=args.run, eval_set=name, smoke=args.smoke)
