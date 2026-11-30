@@ -1,0 +1,6 @@
+dataset,files,unreadable,with_mask,missing_mask,unreadable_mask,mask_size_mismatch,mask_not_binary,tampered_without_mask_entry
+casia,12614,0,5123,0,0,17,12,0
+cifake,120000,0,,,,,,
+cocoglide,1024,0,512,0,0,0,0,
+tiny_genimage,35000,0,,,,,,
+unbiased_tiny_genimage,23328,0,,,,,,

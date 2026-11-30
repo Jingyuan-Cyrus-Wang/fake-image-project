@@ -1,13 +1,13 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 2: code done, waiting for Colab run of notebook 01)_
+_Last updated: 2026-11-30 (Phase 2 done)_
 
 ## Status
 | Phase | State |
 |---|---|
 | 0. Hardware check + plan | ✅ done |
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
-| 2. EDA | 🔄 code done + smoke-tested; **user runs `notebooks/01_eda.ipynb` in Colab** |
+| 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
 | 3. Task 1 classification | not started |
 | 4. Task 2 segmentation | not started |
 | 5. Model operations | not started |
@@ -15,10 +15,9 @@ _Last updated: 2026-11-30 (Phase 2: code done, waiting for Colab run of notebook
 | 7. Slides | not started |
 | 8. Final check | not started |
 
-**Running:** nothing locally. Waiting for the user's Colab run of notebook 01.
-**Next:** when `results/eda/` + the executed `01_eda.ipynb` come back (user puts them in ~/Downloads): move them
-into the repo, look at every figure, write the 2–4 sentence interpretations from `results/eda/eda_stats.json` into the
-notebook, commit Phase 2. Then Phase 3.
+**Running:** nothing.
+**Next:** Phase 3 – Task 1 classification. Build splits from `features/index/` first (balanced, fixed-size crops,
+de-duplicated test), then Models A/B/C, smoke-test locally, user runs notebook 02 in Colab.
 
 ## Phase 2 log (2026-11-30)
 - `src/data/jpeg_quality.py`: own JPEG quality estimator (match file quantization tables to IJG-scaled Annex K
@@ -31,7 +30,25 @@ notebook, commit Phase 2. Then Phase 3.
   real), sample grids, CASIA/CocoGlide triplets, mask-area histogram, outliers (sizes, mask extremes, pHash
   duplicates incl. cross-label / cross-split / cross-dataset), CASIA source reuse + HF-vs-Kaggle mask comparison.
 - Smoke test: notebook executed locally on the sample data, 0 errors, 15 figures.
-- Interpretation cells are placeholders until real numbers come back (ground rule 1).
+- Colab run (bundle 75152d7): 17/17 cells, 0 errors; index of 191,966 images in ~20 min, **0 unreadable files**.
+  Executed notebook (with outputs) saved as `notebooks/01_eda.ipynb`; all figures/tables in `results/eda/`.
+- Interpretations (2–4 sentences per figure) written from `results/eda/eda_stats.json` + the figures, inserted into
+  the notebook and copied to `results/eda/interpretations.md` (for the report).
+
+**Findings that change the plan (details in `results/eda/interpretations.md`)**
+1. Original Tiny GenImage: fake = 100 % PNG, real = 100 % JPEG → the bias experiment will show it clearly.
+2. **Size shortcut in both GenImage versions:** every generator has one fixed size (128/256/512/1024 px); unbiased
+   real images are 450–500 px. → Phase 3 uses fixed-size crops at native resolution, never whole-image resize, and
+   the report names size as a remaining bias of the "unbiased" set.
+3. Unbiased GenImage: 5,828 real vs 17,500 fake (one shared real pool) → balanced sampling, split real pool once.
+4. CIFAKE: 381 pHash duplicate groups cross the official train/test split (same label) → report test results also
+   on a de-duplicated test set.
+5. CASIA: 5,123 tampered from 1,964 sources (one used 44×), 533 pHash groups mix Au and Tp, 53 groups cross the HF
+   split → group split by connected source images + pHash; HF split not used. 17 masks wrong size, 12 non-binary,
+   4 near-full masks look inverted → resize (nearest), binarise, inspect.
+6. CASIA mask area median 3.1 % (61.5 % < 5 %) → Dice + Focal; CocoGlide median 16 % → domain shift.
+7. 693 real images are in both GenImage versions → bias-experiment test reals must be in neither training set.
+8. pHash Hamming-0 matches include false positives on flat/dark images → duplicates are candidates, not proof.
 
 
 ## Phase 1 log (2026-11-29)

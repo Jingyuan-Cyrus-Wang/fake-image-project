@@ -1,0 +1,29 @@
+column,dtype,example,n_missing
+dataset,object,cocoglide,0
+path,object,cocoglide/fake/images/glide_inpainting_val2017_114871_up.png,0
+mask_path,object,cocoglide/fake/masks/glide_inpainting_val2017_114871_up_mask,512
+label,int64,1,0
+generator,object,GLIDE-inpainting,0
+source,object,COCO val2017,0
+prompt,object,dining table,512
+readable,bool,True,0
+error,object,,1024
+file_bytes,int64,74180,0
+format,object,PNG,0
+mode,object,RGB,0
+width,int64,256,0
+height,int64,256,0
+jpeg_quality,object,,1024
+jpeg_q_err,object,,1024
+phash,object,9912e2e3c6f9d164,0
+brightness,float64,0.5540894269943237,0
+saturation,float64,0.2858372628688812,0
+mean_r,float64,0.5464439392089844,0
+mean_g,float64,0.49013447761535645,0
+mean_b,float64,0.45672324299812317,0
+mask_exists,object,True,512
+mask_width,float64,256.0,512
+mask_height,float64,256.0,512
+mask_n_unique,float64,2.0,512
+mask_area,float64,0.97320556640625,512
+mask_readable,object,True,512

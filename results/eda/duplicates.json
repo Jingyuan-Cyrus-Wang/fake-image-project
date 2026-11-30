@@ -1,0 +1,32 @@
+{
+  "casia": {
+    "images_in_duplicate_groups": 1708,
+    "duplicate_groups": 730,
+    "groups_with_both_labels": 533,
+    "groups_across_orig_splits": 53
+  },
+  "cifake": {
+    "images_in_duplicate_groups": 2710,
+    "duplicate_groups": 1355,
+    "groups_with_both_labels": 0,
+    "groups_across_orig_splits": 381
+  },
+  "cocoglide": {
+    "images_in_duplicate_groups": 40,
+    "duplicate_groups": 20,
+    "groups_with_both_labels": 20
+  },
+  "tiny_genimage": {
+    "images_in_duplicate_groups": 4,
+    "duplicate_groups": 2,
+    "groups_with_both_labels": 0,
+    "groups_across_orig_splits": 1
+  },
+  "unbiased_tiny_genimage": {
+    "images_in_duplicate_groups": 28,
+    "duplicate_groups": 14,
+    "groups_with_both_labels": 0
+  },
+  "real_phash_overlap_unbiased_vs_original": 693,
+  "original_real_in_multiple_subsets": 1
+}

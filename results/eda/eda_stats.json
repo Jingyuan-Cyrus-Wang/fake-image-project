@@ -1,0 +1,614 @@
+{
+  "records_per_dataset": {
+    "casia": 12614,
+    "cifake": 120000,
+    "cocoglide": 1024,
+    "tiny_genimage": 35000,
+    "unbiased_tiny_genimage": 23328
+  },
+  "counts": {
+    "cifake": {
+      "test_real": 10000,
+      "test_fake": 10000,
+      "train_real": 50000,
+      "train_fake": 50000
+    },
+    "unbiased": {
+      "ADM": 2500,
+      "BigGAN": 2500,
+      "GLIDE": 2500,
+      "Midjourney": 2500,
+      "SD1.5": 2500,
+      "VQDM": 2500,
+      "Wukong": 2500,
+      "real": 5828
+    },
+    "tiny_original": {
+      "ADM_real": 2500,
+      "ADM_fake": 2500,
+      "BigGAN_real": 2500,
+      "BigGAN_fake": 2500,
+      "GLIDE_real": 2500,
+      "GLIDE_fake": 2500,
+      "Midjourney_real": 2500,
+      "Midjourney_fake": 2500,
+      "SD1.5_real": 2500,
+      "SD1.5_fake": 2500,
+      "VQDM_real": 2500,
+      "VQDM_fake": 2500,
+      "Wukong_real": 2500,
+      "Wukong_fake": 2500
+    },
+    "casia": {
+      "authentic": 7491,
+      "copy-move": 3295,
+      "splicing": 1828
+    },
+    "cocoglide": {
+      "real": 512,
+      "fake": 512
+    }
+  },
+  "integrity": [
+    {
+      "dataset": "casia",
+      "files": 12614,
+      "unreadable": 0,
+      "with_mask": 5123,
+      "missing_mask": 0,
+      "unreadable_mask": 0,
+      "mask_size_mismatch": 17,
+      "mask_not_binary": 12,
+      "tampered_without_mask_entry": 0
+    },
+    {
+      "dataset": "cifake",
+      "files": 120000,
+      "unreadable": 0,
+      "with_mask": null,
+      "missing_mask": null,
+      "unreadable_mask": null,
+      "mask_size_mismatch": null,
+      "mask_not_binary": null,
+      "tampered_without_mask_entry": null
+    },
+    {
+      "dataset": "cocoglide",
+      "files": 1024,
+      "unreadable": 0,
+      "with_mask": 512,
+      "missing_mask": 0,
+      "unreadable_mask": 0,
+      "mask_size_mismatch": 0,
+      "mask_not_binary": 0,
+      "tampered_without_mask_entry": null
+    },
+    {
+      "dataset": "tiny_genimage",
+      "files": 35000,
+      "unreadable": 0,
+      "with_mask": null,
+      "missing_mask": null,
+      "unreadable_mask": null,
+      "mask_size_mismatch": null,
+      "mask_not_binary": null,
+      "tampered_without_mask_entry": null
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "files": 23328,
+      "unreadable": 0,
+      "with_mask": null,
+      "missing_mask": null,
+      "unreadable_mask": null,
+      "mask_size_mismatch": null,
+      "mask_not_binary": null,
+      "tampered_without_mask_entry": null
+    }
+  ],
+  "resolution_by_group": [
+    {
+      "dataset": "casia",
+      "group": "authentic",
+      "n": 7491,
+      "most_common_size": "384\u00d7256",
+      "share_most_common": 0.605,
+      "min_side": 160,
+      "max_side": 901,
+      "median_megapixels": 0.098
+    },
+    {
+      "dataset": "casia",
+      "group": "copy-move",
+      "n": 3295,
+      "most_common_size": "384\u00d7256",
+      "share_most_common": 0.491,
+      "min_side": 160,
+      "max_side": 901,
+      "median_megapixels": 0.098
+    },
+    {
+      "dataset": "casia",
+      "group": "splicing",
+      "n": 1828,
+      "most_common_size": "384\u00d7256",
+      "share_most_common": 0.615,
+      "min_side": 160,
+      "max_side": 901,
+      "median_megapixels": 0.098
+    },
+    {
+      "dataset": "cifake",
+      "group": "SD1.4",
+      "n": 60000,
+      "most_common_size": "32\u00d732",
+      "share_most_common": 1.0,
+      "min_side": 32,
+      "max_side": 32,
+      "median_megapixels": 0.001
+    },
+    {
+      "dataset": "cifake",
+      "group": "real",
+      "n": 60000,
+      "most_common_size": "32\u00d732",
+      "share_most_common": 1.0,
+      "min_side": 32,
+      "max_side": 32,
+      "median_megapixels": 0.001
+    },
+    {
+      "dataset": "cocoglide",
+      "group": "GLIDE-inpainting",
+      "n": 512,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "cocoglide",
+      "group": "real",
+      "n": 512,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "ADM",
+      "n": 2500,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "BigGAN",
+      "n": 2500,
+      "most_common_size": "128\u00d7128",
+      "share_most_common": 1.0,
+      "min_side": 128,
+      "max_side": 128,
+      "median_megapixels": 0.016
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "GLIDE",
+      "n": 2500,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "Midjourney",
+      "n": 2500,
+      "most_common_size": "1024\u00d71024",
+      "share_most_common": 1.0,
+      "min_side": 512,
+      "max_side": 1024,
+      "median_megapixels": 1.049
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "SD1.5",
+      "n": 2500,
+      "most_common_size": "512\u00d7512",
+      "share_most_common": 1.0,
+      "min_side": 512,
+      "max_side": 512,
+      "median_megapixels": 0.262
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "VQDM",
+      "n": 2500,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "Wukong",
+      "n": 2500,
+      "most_common_size": "512\u00d7512",
+      "share_most_common": 1.0,
+      "min_side": 512,
+      "max_side": 512,
+      "median_megapixels": 0.262
+    },
+    {
+      "dataset": "tiny_genimage",
+      "group": "real",
+      "n": 17500,
+      "most_common_size": "500\u00d7375",
+      "share_most_common": 0.249,
+      "min_side": 34,
+      "max_side": 4786,
+      "median_megapixels": 0.188
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "ADM",
+      "n": 2500,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "BigGAN",
+      "n": 2500,
+      "most_common_size": "128\u00d7128",
+      "share_most_common": 1.0,
+      "min_side": 128,
+      "max_side": 128,
+      "median_megapixels": 0.016
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "GLIDE",
+      "n": 2500,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "Midjourney",
+      "n": 2500,
+      "most_common_size": "1024\u00d71024",
+      "share_most_common": 1.0,
+      "min_side": 512,
+      "max_side": 1024,
+      "median_megapixels": 1.049
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "SD1.5",
+      "n": 2500,
+      "most_common_size": "512\u00d7512",
+      "share_most_common": 1.0,
+      "min_side": 512,
+      "max_side": 512,
+      "median_megapixels": 0.262
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "VQDM",
+      "n": 2500,
+      "most_common_size": "256\u00d7256",
+      "share_most_common": 1.0,
+      "min_side": 256,
+      "max_side": 256,
+      "median_megapixels": 0.066
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "Wukong",
+      "n": 2500,
+      "most_common_size": "512\u00d7512",
+      "share_most_common": 1.0,
+      "min_side": 512,
+      "max_side": 512,
+      "median_megapixels": 0.262
+    },
+    {
+      "dataset": "unbiased_tiny_genimage",
+      "group": "real",
+      "n": 5828,
+      "most_common_size": "500\u00d7500",
+      "share_most_common": 0.26,
+      "min_side": 450,
+      "max_side": 500,
+      "median_megapixels": 0.241
+    }
+  ],
+  "format_quality": {
+    "original_real": {
+      "n": 17500,
+      "formats": {
+        "JPEG": 17500
+      },
+      "jpeg_q_counts_top5": {
+        "96.0": 12298,
+        "75.0": 782,
+        "80.0": 707,
+        "90.0": 436,
+        "92.0": 394
+      },
+      "share_exact_ijg_table": 1.0
+    },
+    "original_fake": {
+      "n": 17500,
+      "formats": {
+        "PNG": 17500
+      },
+      "jpeg_q_counts_top5": {},
+      "share_exact_ijg_table": null
+    },
+    "unbiased_real": {
+      "n": 5828,
+      "formats": {
+        "JPEG": 5828
+      },
+      "jpeg_q_counts_top5": {
+        "96": 5828
+      },
+      "share_exact_ijg_table": 1.0
+    },
+    "unbiased_fake": {
+      "n": 17500,
+      "formats": {
+        "JPEG": 17500
+      },
+      "jpeg_q_counts_top5": {
+        "96": 17500
+      },
+      "share_exact_ijg_table": 1.0
+    },
+    "casia_real": {
+      "n": 7491,
+      "formats": {
+        "PNG": 7491
+      },
+      "jpeg_q_counts_top5": {},
+      "share_exact_ijg_table": null
+    },
+    "casia_fake": {
+      "n": 5123,
+      "formats": {
+        "TIFF": 3059,
+        "JPEG": 2064
+      },
+      "jpeg_q_counts_top5": {
+        "94.0": 1937,
+        "99.0": 127
+      },
+      "share_exact_ijg_table": 0.0
+    },
+    "cifake_real": {
+      "n": 60000,
+      "formats": {
+        "JPEG": 60000
+      },
+      "jpeg_q_counts_top5": {
+        "75": 60000
+      },
+      "share_exact_ijg_table": 1.0
+    },
+    "cifake_fake": {
+      "n": 60000,
+      "formats": {
+        "JPEG": 60000
+      },
+      "jpeg_q_counts_top5": {
+        "75": 60000
+      },
+      "share_exact_ijg_table": 1.0
+    },
+    "cocoglide_real": {
+      "n": 512,
+      "formats": {
+        "PNG": 512
+      },
+      "jpeg_q_counts_top5": {},
+      "share_exact_ijg_table": null
+    },
+    "cocoglide_fake": {
+      "n": 512,
+      "formats": {
+        "PNG": 512
+      },
+      "jpeg_q_counts_top5": {},
+      "share_exact_ijg_table": null
+    }
+  },
+  "color": {
+    "CIFAKE": {
+      "real_share_pixels_0_or_255": 0.0196,
+      "fake_share_pixels_0_or_255": 0.0264
+    },
+    "Unbiased GenImage": {
+      "real_share_pixels_0_or_255": 0.0328,
+      "fake_share_pixels_0_or_255": 0.033
+    },
+    "CIFAKE_brightness_median": {
+      "real": 0.533,
+      "SD1.4": 0.497
+    },
+    "Unbiased GenImage_brightness_median": {
+      "real": 0.52,
+      "ADM": 0.537,
+      "BigGAN": 0.536,
+      "GLIDE": 0.572,
+      "Midjourney": 0.523,
+      "SD1.5": 0.508,
+      "VQDM": 0.533,
+      "Wukong": 0.531
+    },
+    "CIFAKE_saturation_median": {
+      "real": 0.257,
+      "SD1.4": 0.362
+    },
+    "Unbiased GenImage_saturation_median": {
+      "real": 0.324,
+      "ADM": 0.299,
+      "BigGAN": 0.301,
+      "GLIDE": 0.315,
+      "Midjourney": 0.306,
+      "SD1.5": 0.337,
+      "VQDM": 0.314,
+      "Wukong": 0.364
+    }
+  },
+  "fft": {
+    "ADM": {
+      "high_freq_mean_diff": -0.681,
+      "low_freq_mean_diff": -0.13,
+      "n": 300
+    },
+    "BigGAN": {
+      "high_freq_mean_diff": -0.511,
+      "low_freq_mean_diff": -0.008,
+      "n": 300
+    },
+    "GLIDE": {
+      "high_freq_mean_diff": -1.874,
+      "low_freq_mean_diff": -0.144,
+      "n": 300
+    },
+    "Midjourney": {
+      "high_freq_mean_diff": -1.142,
+      "low_freq_mean_diff": -0.631,
+      "n": 300
+    },
+    "SD1.5": {
+      "high_freq_mean_diff": -0.488,
+      "low_freq_mean_diff": 0.024,
+      "n": 300
+    },
+    "VQDM": {
+      "high_freq_mean_diff": -0.513,
+      "low_freq_mean_diff": -0.239,
+      "n": 300
+    },
+    "Wukong": {
+      "high_freq_mean_diff": -0.282,
+      "low_freq_mean_diff": 0.078,
+      "n": 300
+    }
+  },
+  "mask_area": {
+    "casia": {
+      "median": 0.0313,
+      "p10": 0.0051,
+      "p90": 0.2819,
+      "share_below_1pct": 0.219,
+      "share_below_5pct": 0.615,
+      "share_above_50pct": 0.026
+    },
+    "casia_by_kind": {
+      "copy-move": {
+        "median": 0.0234,
+        "p10": 0.0044,
+        "p90": 0.1588,
+        "share_below_1pct": 0.279,
+        "share_below_5pct": 0.706,
+        "share_above_50pct": 0.015
+      },
+      "splicing": {
+        "median": 0.0621,
+        "p10": 0.0093,
+        "p90": 0.4014,
+        "share_below_1pct": 0.111,
+        "share_below_5pct": 0.45,
+        "share_above_50pct": 0.044
+      }
+    },
+    "cocoglide": {
+      "median": 0.1597,
+      "p10": 0.0363,
+      "p90": 0.611,
+      "share_below_1pct": 0.0,
+      "share_below_5pct": 0.182,
+      "share_above_50pct": 0.164
+    }
+  },
+  "duplicates": {
+    "casia": {
+      "images_in_duplicate_groups": 1708,
+      "duplicate_groups": 730,
+      "groups_with_both_labels": 533,
+      "groups_across_orig_splits": 53
+    },
+    "cifake": {
+      "images_in_duplicate_groups": 2710,
+      "duplicate_groups": 1355,
+      "groups_with_both_labels": 0,
+      "groups_across_orig_splits": 381
+    },
+    "cocoglide": {
+      "images_in_duplicate_groups": 40,
+      "duplicate_groups": 20,
+      "groups_with_both_labels": 20
+    },
+    "tiny_genimage": {
+      "images_in_duplicate_groups": 4,
+      "duplicate_groups": 2,
+      "groups_with_both_labels": 0,
+      "groups_across_orig_splits": 1
+    },
+    "unbiased_tiny_genimage": {
+      "images_in_duplicate_groups": 28,
+      "duplicate_groups": 14,
+      "groups_with_both_labels": 0
+    },
+    "real_phash_overlap_unbiased_vs_original": 693,
+    "original_real_in_multiple_subsets": 1
+  },
+  "mask_outliers": {
+    "casia": {
+      "near_empty_lt_0.5pct": 487,
+      "exactly_empty": 0,
+      "near_full_gt_90pct": 4
+    },
+    "cocoglide": {
+      "near_empty_lt_0.5pct": 0,
+      "exactly_empty": 0,
+      "near_full_gt_90pct": 9
+    }
+  },
+  "casia_sources": {
+    "tampered": 5123,
+    "distinct_sources_referenced": 1964,
+    "sources_found_in_authentic_set": 1954,
+    "sources_missing_from_authentic_set": 10,
+    "max_tampered_per_source": 44,
+    "share_sources_used_once": 0.054,
+    "authentic_used_as_source": 1954,
+    "authentic_total": 7491,
+    "authentic_exact_phash_duplicate_groups": 196,
+    "copy_move_same_source_twice": 3295
+  },
+  "casia_mask_versions": {
+    "compared": 300,
+    "same_size": 298,
+    "iou_median": 1.0,
+    "share_iou_below_0.9": 0.0
+  }
+}

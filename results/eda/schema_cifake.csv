@@ -1,0 +1,23 @@
+column,dtype,example,n_missing
+dataset,object,cifake,0
+path,object,cifake/train/REAL/0000 (10).jpg,0
+label,int64,0,0
+generator,object,real,0
+source,object,CIFAR-10,0
+orig_split,object,train,0
+mask_path,object,,120000
+readable,bool,True,0
+error,object,,120000
+file_bytes,int64,1013,0
+format,object,JPEG,0
+mode,object,RGB,0
+width,int64,32,0
+height,int64,32,0
+jpeg_quality,int64,75,0
+jpeg_q_err,float64,0.0,0
+phash,object,db996a8cc1462fd2,0
+brightness,float64,0.5493834018707275,0
+saturation,float64,0.1662377417087555,0
+mean_r,float64,0.5111481547355652,0
+mean_g,float64,0.511078953742981,0
+mean_b,float64,0.5108805894851685,0

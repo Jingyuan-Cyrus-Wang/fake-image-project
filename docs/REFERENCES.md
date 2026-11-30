@@ -17,6 +17,10 @@
 - Dong et al. *MVSS-Net: Multi-View Multi-Scale Supervised Networks for Image Manipulation Detection*, ICCV 2021 / TPAMI 2022.
 - Guillaro et al. *TruFor: Leveraging All-Round Clues for Trustworthy Image Forgery Detection and Localization*, CVPR 2023.
 
+## Standards
+- ITU-T T.81 / ISO 10918-1 (JPEG), Annex K standard quantization tables, and the IJG libjpeg quality scaling formula –
+  basis of our own JPEG quality estimator (`src/data/jpeg_quality.py`, written from scratch).
+
 ## Code and libraries
 | Library / code | Source | Where used |
 |---|---|---|
@@ -24,5 +28,6 @@
 | timm | https://github.com/huggingface/pytorch-image-models | Task 1 CNNs |
 | Hugging Face transformers | https://github.com/huggingface/transformers | CLIP, SegFormer |
 | segmentation_models_pytorch | https://github.com/qubvel-org/segmentation_models.pytorch | U-Net |
+| ImageHash (pHash) | https://github.com/JohannesBuchner/imagehash | duplicate detection (`src/data/build_index.py`) |
 | remotezip | https://github.com/gtsystem/python-remotezip | partial zip reads (`src/data/kaggle_remote.py`) |
 | kaggle CLI / kagglesdk | https://github.com/Kaggle/kaggle-api | downloads |

@@ -1,0 +1,31 @@
+dataset,kind,path,group,width,height
+casia,smallest,casia_tp/images/Tp_D_NRN_M_O_sec10107_sec10101_10025.tif,splicing,240,160
+casia,smallest,casia_tp/images/Tp_D_NRN_M_O_sec10101_sec10107_10024.tif,splicing,240,160
+casia,smallest,casia_tp/images/Tp_S_CRN_M_N_arc10111_arc10111_10732.jpg,copy-move,240,160
+casia,largest,casia_tp/images/Tp_D_NRN_S_N_cha10134_pla00020_12202.jpg,splicing,600,901
+casia,largest,casia_tp/images/Tp_S_NRD_S_N_pla20007_pla20007_01907.tif,copy-move,600,901
+casia,largest,casia_tp/images/Tp_D_NNN_S_N_cha10134_pla00049_12203.jpg,splicing,600,901
+cifake,smallest,cifake/train/REAL/0000 (10).jpg,real,32,32
+cifake,smallest,cifake/train/REAL/0000 (2).jpg,real,32,32
+cifake,smallest,cifake/train/REAL/0000 (3).jpg,real,32,32
+cifake,largest,cifake/train/REAL/0000 (10).jpg,real,32,32
+cifake,largest,cifake/train/REAL/0000 (2).jpg,real,32,32
+cifake,largest,cifake/train/REAL/0000 (3).jpg,real,32,32
+cocoglide,smallest,cocoglide/fake/images/glide_inpainting_val2017_114871_up.png,GLIDE-inpainting,256,256
+cocoglide,smallest,cocoglide/fake/images/glide_inpainting_val2017_563758_up.png,GLIDE-inpainting,256,256
+cocoglide,smallest,cocoglide/fake/images/glide_inpainting_val2017_73326_up.png,GLIDE-inpainting,256,256
+cocoglide,largest,cocoglide/fake/images/glide_inpainting_val2017_114871_up.png,GLIDE-inpainting,256,256
+cocoglide,largest,cocoglide/fake/images/glide_inpainting_val2017_563758_up.png,GLIDE-inpainting,256,256
+cocoglide,largest,cocoglide/fake/images/glide_inpainting_val2017_73326_up.png,GLIDE-inpainting,256,256
+tiny_genimage,smallest,tiny_genimage/imagenet_ai_0419_biggan/train/nature/n03785016_17925.JPEG,real,49,42
+tiny_genimage,smallest,tiny_genimage/imagenet_ai_0424_sdv5/train/nature/n02794156_8288.JPEG,real,39,75
+tiny_genimage,smallest,tiny_genimage/imagenet_ai_0419_vqdm/train/nature/n03937543_377.JPEG,real,53,65
+tiny_genimage,largest,tiny_genimage/imagenet_ai_0424_wukong/train/nature/n03961711_15908.JPEG,real,4786,4419
+tiny_genimage,largest,tiny_genimage/imagenet_midjourney/train/nature/n02747177_30156.JPEG,real,4272,2848
+tiny_genimage,largest,tiny_genimage/imagenet_ai_0419_vqdm/train/nature/n02950826_8678.JPEG,real,3200,3484
+unbiased_tiny_genimage,smallest,unbiased_tiny_genimage/BigGAN/000_biggan_00093.jpg,BigGAN,128,128
+unbiased_tiny_genimage,smallest,unbiased_tiny_genimage/BigGAN/001_biggan_00033.jpg,BigGAN,128,128
+unbiased_tiny_genimage,smallest,unbiased_tiny_genimage/BigGAN/002_biggan_00010.jpg,BigGAN,128,128
+unbiased_tiny_genimage,largest,unbiased_tiny_genimage/Midjourney/0_midjourney_161.jpg,Midjourney,1024,1024
+unbiased_tiny_genimage,largest,unbiased_tiny_genimage/Midjourney/0_midjourney_199.jpg,Midjourney,1024,1024
+unbiased_tiny_genimage,largest,unbiased_tiny_genimage/Midjourney/100_midjourney_32.jpg,Midjourney,1024,1024
