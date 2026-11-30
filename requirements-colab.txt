@@ -6,3 +6,4 @@ albumentations==2.0.8
 kaggle==2.2.5
 remotezip==0.12.6
 imagehash==4.3.2
+pytest==9.2.0

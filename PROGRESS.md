@@ -1,13 +1,13 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 1 done)_
+_Last updated: 2026-11-30 (Phase 2: code done, waiting for Colab run of notebook 01)_
 
 ## Status
 | Phase | State |
 |---|---|
 | 0. Hardware check + plan | ✅ done |
 | 1. Setup + data download | ✅ done (Colab run 2026-11-30, L4) |
-| 2. EDA | not started |
+| 2. EDA | 🔄 code done + smoke-tested; **user runs `notebooks/01_eda.ipynb` in Colab** |
 | 3. Task 1 classification | not started |
 | 4. Task 2 segmentation | not started |
 | 5. Model operations | not started |
@@ -15,8 +15,24 @@ _Last updated: 2026-11-30 (Phase 1 done)_
 | 7. Slides | not started |
 | 8. Final check | not started |
 
-**Running:** nothing.
-**Next:** Phase 2 – EDA notebook (`notebooks/01_eda.ipynb`): write + smoke-test locally, user runs it in Colab.
+**Running:** nothing locally. Waiting for the user's Colab run of notebook 01.
+**Next:** when `results/eda/` + the executed `01_eda.ipynb` come back (user puts them in ~/Downloads): move them
+into the repo, look at every figure, write the 2–4 sentence interpretations from `results/eda/eda_stats.json` into the
+notebook, commit Phase 2. Then Phase 3.
+
+## Phase 2 log (2026-11-30)
+- `src/data/jpeg_quality.py`: own JPEG quality estimator (match file quantization tables to IJG-scaled Annex K
+  tables); `tests/test_jpeg_quality.py` recovers Pillow's quality exactly for q = 10…100.
+- `src/data/build_index.py`: opens + fully decodes every file once (readable, size, format, JPEG quality, pHash,
+  brightness, saturation, mean RGB; masks: exists, readable, size, grey levels, area) → `features/index/*.parquet`
+  on Drive, reused for the splits in Phases 3–4. CASIA source ids parsed from file names.
+- `src/eda.py` + `notebooks/01_eda.ipynb`: schema/missing, counts, integrity, resolution, format + JPEG quality
+  (original vs unbiased), RGB histograms, brightness/saturation violins, FFT spectra per generator (+ difference to
+  real), sample grids, CASIA/CocoGlide triplets, mask-area histogram, outliers (sizes, mask extremes, pHash
+  duplicates incl. cross-label / cross-split / cross-dataset), CASIA source reuse + HF-vs-Kaggle mask comparison.
+- Smoke test: notebook executed locally on the sample data, 0 errors, 15 figures.
+- Interpretation cells are placeholders until real numbers come back (ground rule 1).
+
 
 ## Phase 1 log (2026-11-29)
 **Done**
