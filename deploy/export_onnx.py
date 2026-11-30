@@ -151,6 +151,9 @@ def preprocess(img, pre):
 def export(model, x, path):
     """Try the classic TorchScript-based exporter first, then the newer dynamo exporter."""
     errors = []
+    for stale in (path, path + ".data"):  # a failed earlier candidate may have left weights next to the graph
+        if os.path.exists(stale):
+            os.remove(stale)
     for dynamo in (False, True):
         try:
             torch.onnx.export(model, (x,), path, input_names=["image"], output_names=["prob"], opset_version=18,
@@ -197,10 +200,12 @@ def check_and_time(model, path, images, pre, device, n_timing):
             lat["pytorch_gpu_fp32_ms"] = median_ms(lambda: gpu(False), n_timing)
             lat["pytorch_gpu_fp16_ms"] = median_ms(lambda: gpu(True), n_timing)
             model.to("cpu")
+    import onnx
     size_mb = os.path.getsize(path) / 1e6
-    data = path + ".data"  # dynamo exporter may store weights next to the graph
-    if os.path.exists(data):
-        size_mb += os.path.getsize(data) / 1e6
+    graph = onnx.load(path, load_external_data=False).graph  # count only external weights the graph really uses
+    for loc in {e.value for t in graph.initializer if t.data_location == onnx.TensorProto.EXTERNAL
+                for e in t.external_data if e.key == "location"}:
+        size_mb += os.path.getsize(os.path.join(os.path.dirname(path), loc)) / 1e6
     return {"parity_max_abs_diff": max(diffs), "parity_images": len(images), **lat,
             "onnx_size_MB": round(size_mb, 1), "onnxruntime": ort.__version__,
             "cpu_threads": torch.get_num_threads()}

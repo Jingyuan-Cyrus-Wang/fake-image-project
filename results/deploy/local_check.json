@@ -1,0 +1,54 @@
+{
+  "models": {
+    "model_dir": "checkpoints/onnx",
+    "classifier": "B_l14_genimage",
+    "segmenter": "B_segformer"
+  },
+  "machine": "Darwin arm64, 8 CPUs",
+  "note": "images = local smoke-test sample that is also in the Colab test sets; not an evaluation",
+  "task1": {
+    "n": 22,
+    "n_fake": 18,
+    "max_abs_diff_vs_colab": 0.0005678208468264945,
+    "mean_abs_diff_vs_colab": 3.098034009416557e-05,
+    "same_decision_at_0.5": 1.0,
+    "accuracy_local": 1.0
+  },
+  "task2": {
+    "n": 70,
+    "n_by_set": {
+      "casia_test": 16,
+      "cocoglide": 54
+    },
+    "img_score_max_abs_diff": 0.009294629096984863,
+    "img_score_mean_abs_diff": 0.0010453621806975986,
+    "pred_area_max_abs_diff": 0.001007080078125,
+    "pred_area_mean_abs_diff": 7.402046647652142e-05
+  },
+  "latency_onnxruntime_cpu": {
+    "all_cores": {
+      "classifier_ms": 1002.7,
+      "segmenter_ms": 1312.0,
+      "classifier_image_size": [
+        500,
+        500
+      ],
+      "segmenter_image_size": [
+        384,
+        256
+      ]
+    },
+    "1_thread": {
+      "classifier_ms": 2568.6,
+      "segmenter_ms": 3112.3,
+      "classifier_image_size": [
+        500,
+        500
+      ],
+      "segmenter_image_size": [
+        384,
+        256
+      ]
+    }
+  }
+}

@@ -16,15 +16,26 @@ Numbers come from `results/deploy/export_summary.json` (Colab run of notebook 03
 | Rule winner | C_genimage (dual-branch RGB+FFT), AUC 0.99987 | B_segformer (SegFormer-B2), F1 0.693 |
 | Export gate: ONNX vs PyTorch, max abs. difference < 1e-3 on 8 images | **C failed** (1.48e-3) → next candidate | passed (5.1e-6) |
 | **Deployed** | **B_l14_genimage**: CLIP ViT-L/14 + linear head, AUC 0.99895, parity 3.6e-7 | **B_segformer** |
-| ONNX size | 1,226 MB | 110 MB |
+| ONNX size | 1,216 MB¹ | 110 MB |
 | Latency, onnxruntime CPU, 1 thread | 1.93 s | 1.66 s |
 | Latency, PyTorch GPU fp16 (Tesla T4) | 22 ms | 44 ms |
+
+¹ The export summary lists 1,226 MB for CLIP L/14. That figure wrongly includes a 9.8 MB `task1.onnx.data` file left over from model C's rejected export; the CLIP graph does not use it (fixed in `deploy/export_onnx.py` on 2026-11-30). The true size is 1,216 MB.
 
 The export gate did its job. The rule's winner was rejected automatically, and the rejection is recorded rather
 than hidden. The next candidate is also the safer choice for real use: in the robustness experiment (notebook 02,
 section 3) the CLIP probe was the most robust model to blur, while C was the most fragile model overall.
 
-The CPU latencies were measured with a single thread on the Colab VM. A multi-core server or a GPU is much faster
+**Local end-to-end check** (`deploy/verify_local.py` → `results/deploy/local_check.json`). The service code path
+(numpy preprocessing + onnxruntime) was run on this Mac (arm64, 8 CPUs) for the local sample images that are also
+in the Colab test sets:
+
+- **Classifier, 22 images:** at most 0.00057 away from the Colab PyTorch probability; the same decision for all 22.
+- **Segmenter, 70 images:** the maximum score differs by at most 0.009 and the flagged area by at most 0.001 (Colab
+  used fp16 on the GPU).
+- **Latency, all cores:** classifier 1.0 s, segmenter 1.3 s per image. With 1 thread: 2.6 s and 3.1 s.
+
+The CPU latencies in the table were measured with a single thread on the Colab VM. A multi-core server or a GPU is much faster
 (see §5 for the sizing options).
 
 ## 2. Architecture

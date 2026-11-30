@@ -1,6 +1,6 @@
 # PROGRESS – Seeing Is Not Believing
 
-_Last updated: 2026-11-30 (Phase 5 code done; real-model demo check pending)_
+_Last updated: 2026-11-30 (Phase 5 done except the untested Docker build)_
 
 ## Status
 | Phase | State |
@@ -10,15 +10,15 @@ _Last updated: 2026-11-30 (Phase 5 code done; real-model demo check pending)_
 | 2. EDA | ✅ done (Colab run 2026-11-30, bundle 75152d7) |
 | 3. Task 1 classification | ✅ done (Colab run 2026-11-30, L4, bundle 9c530ed); results in `results/task1/`, interpretations in notebook 02 |
 | 4. Task 2 segmentation | ✅ done (Colab run 2026-11-30, **T4**, bundles 8670ff5 + d72259b); `results/task2/`, interpretations in notebook 03 |
-| 5. Model operations | 🔄 export done; `deploy/app.py`, `demo_gradio.py`, `Dockerfile`, `docs/MLOPS.md` written + tested on smoke models; **pending: run with the real ONNX files from Drive** |
+| 5. Model operations | ✅ done: export, API, Gradio demo, `docs/MLOPS.md`; real models checked locally vs Colab (`results/deploy/local_check.json`). Docker build untested (no Docker locally) |
 | 6. Report | not started |
 | 7. Slides | not started |
 | 8. Final check | not started |
 
 **Running:** nothing.
-**Next:** user copies the real ONNX files from Drive (`checkpoints/onnx/task1.onnx` 1.2 GB, `task2.onnx` 110 MB + both
-`.json`) → run API + Gradio demo with them (results, latency on this Mac). Then: GitHub repo + Colab-from-GitHub
-workflow, optional notebook 04 (Task 1 models on real photos from other sources), report (Phase 6), slides (Phase 7).
+**Next:** GitHub repo (user creates it) + Colab-from-GitHub workflow; optional notebook 04 (Task 1 models on real
+photos from other sources); report (Phase 6); slides (Phase 7). Real ONNX models are in `checkpoints/onnx/` (local,
+git-ignored, copied from Drive).
 
 ## Phase 5 (local part) log (2026-11-30)
 - `deploy/inference.py`: ONNX-only inference (onnxruntime + numpy + Pillow, no PyTorch). Preprocessing read from each
@@ -32,6 +32,14 @@ workflow, optional notebook 04 (Task 1 models on real photos from other sources)
 - `tests/test_deploy.py` (8 tests, tiny models exported on the fly): preprocessing = PyTorch, ONNX = PyTorch,
   API contract. 25 tests pass in total. Checked by hand: uvicorn + curl and Gradio + gradio_client on the smoke ONNX
   models (random weights, so the numbers are meaningless; only the plumbing is tested).
+- Real models (from Drive) in `checkpoints/onnx/`. `deploy/verify_local.py`: on the local sample images that are in
+  the Colab test sets, ONNX on this Mac vs Colab PyTorch – classifier max diff 5.7e-4 (22 images, same decisions),
+  segmenter img_score max diff 0.009 / flagged area 0.001 (70 images); latency all cores 1.0 s + 1.3 s, 1 thread
+  2.6 s + 3.1 s. Gradio demo checked with the real models (GenImage fake → 1.000; CASIA copy-move and CocoGlide
+  heatmaps on the right regions).
+- Bug found: `task1.onnx.data` (9.8 MB) was left over from C's failed dynamo export and counted in B_l14's size
+  (summary 1,226 MB, true 1,216 MB). `export()` now deletes stale files first and size counts only referenced external
+  data; corrected in notebook 03 and MLOPS.md (the Colab summary file itself is left as produced).
 - `docs/MLOPS.md`: deployed models + measured cost, Mermaid architecture, maintenance plan grounded in our results
   (threshold drift across generators, real-photo false alarms, inpainting gap), AI-GenBench-style temporal
   evaluation, monitoring table, retraining triggers, validation gates (incl. the ONNX parity gate that rejected C),
@@ -51,7 +59,7 @@ workflow, optional notebook 04 (Task 1 models on real photos from other sources)
 - All U-Net runs had their best epoch = last epoch (25) → probably under-trained (T4 time); SegFormer plateaued.
 - Phase 5: Task 1 rule champion C_genimage **failed ONNX parity** (1.48e-3 > tol 1e-3, dynamo exporter, FFT branch) →
   fallback B_l14_genimage deployed (parity 3.6e-7; head refit = Phase 3 preds to 1.5e-14). Task 2: B_segformer
-  (parity 5.1e-6). ORT CPU 1 thread: CLIP-L/14 1.93 s, 1,226 MB; SegFormer 1.66 s, 110 MB; C 0.10 s, 10 MB.
+  (parity 5.1e-6). ORT CPU 1 thread: CLIP-L/14 1.93 s, 1,216 MB (summary says 1,226: it counted a stale 9.8 MB `task1.onnx.data` from C's failed export – export code fixed); SegFormer 1.66 s, 110 MB; C 0.10 s, 10 MB.
 - Local check: `src.report_task2` re-run on the saved predictions reproduces metrics_main / ablation / area_buckets
   (max diff 1e-16); the qualitative grid needs the images (Colab only, `--no-qualitative` locally).
 
